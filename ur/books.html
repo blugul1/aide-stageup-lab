@@ -1293,6 +1293,55 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 .bp-duo{display:flex;flex:none}
 .bp-duo img:last-child{margin-inline-start:-18px}
 
+/* ===== Alternating sections: pearl glass / navy / sea (lab experiment, 4 Dec 2026) =====
+   Rhythm set by tag_sections() in build.py: hero stays, then light, dark, light...
+   Light = pearl white with drifting sea/blue aurora blobs and floating frosted
+   glass cards. Dark alternates a navy wash and a sea wash over the fixed aurora. */
+.sec-dark{position:relative;z-index:1;background:linear-gradient(180deg,rgba(10,26,59,.42),rgba(10,26,59,.10) 55%,rgba(10,26,59,0) 100%)}
+.sec-dark.sec-sea{background:radial-gradient(58vw 34vw at 88% -8%,rgba(61,171,148,.17),transparent 60%),radial-gradient(42vw 30vw at 4% 108%,rgba(38,84,168,.20),transparent 60%),linear-gradient(180deg,rgba(7,30,42,.45),rgba(7,30,42,.10) 55%,rgba(7,30,42,0) 100%)}
+.sec-light{position:relative;z-index:1;overflow:hidden;color:#12263D;--ink:#12263D;--muted:#48637F;--line:rgba(18,38,61,.15);--glass:rgba(255,255,255,.55);--glass-brd:rgba(255,255,255,.78);background:linear-gradient(180deg,#FDFEFF 0%,#F3F8FA 52%,#EDF3F6 100%)}
+.sec-light::before{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:46vw;height:46vw;background:radial-gradient(circle,rgba(61,171,148,.30),transparent 65%);top:-18vw;inset-inline-end:-12vw;animation:drift1 26s ease-in-out infinite alternate}
+.sec-light::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:38vw;height:38vw;background:radial-gradient(circle,rgba(38,84,168,.24),transparent 65%);bottom:-18vw;inset-inline-start:-10vw;animation:drift2 32s ease-in-out infinite alternate}
+/* floating frosted glass surfaces */
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(18,38,61,.05)}
+@keyframes secFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:secFloat 7.5s ease-in-out infinite}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n+2){animation-delay:-2.6s}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n){animation-delay:-5.1s}
+.sec-light .bk-card:hover,.sec-light .bk-bundle:hover,.sec-light .book-card:hover,.sec-light .prog:hover,.sec-light .pd-card:hover,.sec-light .mini-card:hover{box-shadow:0 28px 56px rgba(10,26,59,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(18,38,61,.05)}
+/* text and control overrides for the light ground */
+.sec-light .stat b{color:#0E2233}
+.sec-light .prog-btn.on{color:#0E2233}
+.sec-light .eyebrow{color:#8A6D14}
+.sec-light .eyebrow::before{background:#8A6D14}
+.sec-light .pd-sec-head .eyebrow{color:#1F7A66}
+.sec-light .pd-sec-head .eyebrow::before{background:#1F7A66}
+.sec-light .pd-num,.sec-light .pd-sec-head h2,.sec-light .pd-card h3,.sec-light .pd-band-item h3{color:#0E2233}
+.sec-light .book-line a,.sec-light .bk-card-links a,.sec-light .pd-band-link a,.sec-light .bp-rung a,.sec-light .btn.in-cart{color:#1F7A66}
+.sec-light .pd-band-item h3 a{border-bottom-color:rgba(31,122,102,.5)}
+.sec-light .pd-band-link a{border-bottom-color:rgba(31,122,102,.4)}
+.sec-light .sg-table td:last-child,.sec-light .sg-table th:last-child{color:#1F7A66}
+.sec-light .bp-rung.here{background:linear-gradient(180deg,rgba(61,171,148,.22),rgba(255,255,255,.5));border-color:#2E9B82}
+.sec-light .bp-select{background:#fff;color:#12263D;border-color:rgba(18,38,61,.22)}
+.sec-light .sg-field input,.sec-light .sg-field select,.sec-light .sg-field textarea{background:rgba(255,255,255,.78);border-color:rgba(18,38,61,.20)}
+.sec-light .sg-field input::placeholder,.sec-light .sg-field textarea::placeholder{color:rgba(18,38,61,.45)}
+.sec-light .lead-form input{background:rgba(255,255,255,.75);border-color:rgba(18,38,61,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.sec-light .lead-form input::placeholder{color:rgba(18,38,61,.45);opacity:1}
+.sec-light .lead-form input:focus{border-color:rgba(31,122,102,.7)}
+.sec-light .big-cta{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .bk-price,.sec-light .js-price{color:#0E2233}
+.sec-light .bk-price .was,.sec-light .js-price .was{color:#7A8CA3}
+@media (prefers-reduced-motion:reduce){.sec-light::before,.sec-light::after{animation:none}.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:none}}
+@media (prefers-reduced-transparency:reduce){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:rgba(255,255,255,.94)}}
+/* light-section refinements after first visual pass */
+.sec-light{--bronze:#8A6D14;--gold:#9A7B1E;--pd-onsoft:#48637F;--pd-on:#12263D}
+.sec-light .pd-knum,.sec-light .pd-card .pd-wk,.sec-light .pd-card h3 .pd-lat{color:#1F7A66}
+.sec-light button.pd-pillar[aria-pressed="true"]{background:linear-gradient(180deg,rgba(61,171,148,.24),rgba(255,255,255,.55))}
+.sec-light .pd-outcome{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92)}
+.sec-light .closing{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .closing h2{color:#fff}
+
 </style>
 </head>
 <body class="loc-ur">
@@ -1354,13 +1403,13 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   <p class="rv" style="font-size:13px;color:#3A4552;margin-top:14px">ڈیجیٹل بکس دستیاب ہیں۔ فی الوقت پرنٹنگ ایڈیشن دستیاب نہیں ہے۔</p>
 </div></section>
 
-<section style="padding-top:6px"><div class="wrap">
+<section style="padding-top:6px" class="sec-dark"><div class="wrap">
   <div class="bk-open rv" data-open-only><b>افتتاحی رعایت — 14 نومبر تا 31 دسمبر 2026:</b> ہر کتاب اور ہر مجموعے پر 20% رعایت۔ مجموعوں پر یہ رعایت مستقل 40% رعایت کے اوپر ہے۔ 1 جنوری 2027 سے معمول کی قیمتیں لاگو ہوں گی۔</div>
   <nav class="bk-jump rv" aria-label="کیٹلاگ کے حصے">
     <a href="#bundles">مجموعے</a><a href="#gift">تحفہ</a><a href="#cat-shadi">شادی</a><a href="#cat-ghar">گھر و رشتے</a><a href="#cat-walidain">والدین</a><a href="#cat-dil">دل و ذہن</a><a href="#cat-community">کمیونٹی</a><a href="#cat-qiyadat">قیادت</a><a href="#faq">سوالات</a>
   </nav>
 </div></section>
-<section id="bundles" style="padding-top:34px"><div class="wrap">
+<section id="bundles" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">مجموعے</span><h2 style="font-size:30px">موضوعاتی مجموعے — مستقل 40% رعایت</h2>
   <p class="bk-sec-lead">ہر مجموعے کی قیمت اس کی کتابوں کی انفرادی قیمتوں سے مستقل طور پر کم رکھی گئی ہے — ہمیشہ کے لیے۔ <span data-open-only>افتتاحی مدت میں اس پر مزید 20% رعایت بھی ہے۔</span></p></div>
   <div class="bk-bundle-grid"><article class="bk-bundle rv">
@@ -1485,7 +1534,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article></div>
 </div></section>
-<section id="gift" style="padding-top:34px"><div class="wrap">
+<section id="gift" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">تحفہ</span><h2 style="font-size:30px">اپنی مرضی کی کتابیں چنیں — تحفہ ہمارا</h2>
   <p class="bk-sec-lead">اپنی پسند کی کتابیں منتخب کریں، تحفے بھی حاصل کریں۔ 5 تا 9 پر ایک تحفہ، 10 تا 19 پر تین، 20+ پر آٹھ۔ تحفہ = آپ کی چنی ہوئی کتابوں میں سب سے سستی کتاب(یں) مفت۔ مجموعے تحفہ گنتی میں شامل نہیں۔ یہ نظام مستقل ہے — افتتاحی مدت تک محدود نہیں۔</p></div>
   <div class="bk-gift-grid">
@@ -1495,7 +1544,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
   <p class="bk-note rv">موضوعاتی مجموعے کارٹ میں اپنی مقررہ قیمت پر الگ لائن کی حیثیت سے آتے ہیں؛ ان کی کتابیں تحفے کی گنتی میں شامل نہیں ہوتیں، اور تحفہ مجموعے کے اندر نہیں لگتا۔ ہر کتاب کے ساتھ مفت مشق نامہ بھی شامل ہے۔</p>
 </div></section>
-<section id="cat-shadi" style="padding-top:34px"><div class="wrap">
+<section id="cat-shadi" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">شادی مجموعہ</span><h2 style="font-size:30px">شادی مجموعہ — 7 کتابیں</h2>
   <p class="bk-sec-lead">نکاح سے پہلے کی گفتگوئیں، شادی کا پہلا سال، رشتے کی تلاش، تاخیر، علیحدگی کے بعد کا سفر اور شادی کی آسانیاں۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-1">
@@ -1619,7 +1668,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-ghar" style="padding-top:34px"><div class="wrap">
+<section id="cat-ghar" style="padding-top:34px" class="sec-dark"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">گھر، رشتے اور کردار</span><h2 style="font-size:30px">گھر، رشتے اور کردار — 15 کتابیں</h2>
   <p class="bk-sec-lead">گھر کی رہنمائی، حِلم، مالی سکون، سسرال، بات چیت کے آداب، شکر و مودت، معذرت، حسد، اصلاح اور رشتہ داروں کے حقوق۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-5">
@@ -1879,7 +1928,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-walidain" style="padding-top:34px"><div class="wrap">
+<section id="cat-walidain" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">والدین مجموعہ</span><h2 style="font-size:30px">والدین مجموعہ — 9 کتابیں</h2>
   <p class="bk-sec-lead">بچے کا غصہ، پہلے پانچ سال، سکول کا دور، نوعمری، بیٹی و بیٹے کی تربیت، اکلوتا بچہ، خصوصی ضروریات اور دادا دادی۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-4">
@@ -2037,7 +2086,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-dil" style="padding-top:34px"><div class="wrap">
+<section id="cat-dil" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">دل، ذہن اور زمانہ</span><h2 style="font-size:30px">دل، ذہن اور زمانہ — 12 کتابیں</h2>
   <p class="bk-sec-lead">قیادت بطورِ امانت، ذہنی تھکاوٹ، باہر کے کام، بحران کے بعد کی شروعات، مردانہ بوجھ، اسکرین، سوشل میڈیا، نوجوان، ثقافت، خوراک، عبادت اور بحران میں خاندان۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-8">
@@ -2246,7 +2295,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-community" style="padding-top:34px"><div class="wrap">
+<section id="cat-community" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">کمیونٹی و فلاح</span><h2 style="font-size:30px">کمیونٹی و فلاح — 7 کتابیں</h2>
   <p class="bk-sec-lead">تہوار و تقریبات، خاندانی دستاویزات، بڑھاپے کی دہلیز، محلہ و مہمان نوازی، کفالتِ یتیم، زکوٰۃ و صدقات اور گھریلو ملازمین کے حقوق۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-37">
@@ -2370,7 +2419,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-qiyadat" style="padding-top:34px"><div class="wrap">
+<section id="cat-qiyadat" style="padding-top:34px" class="sec-dark"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">قیادت سیریز</span><h2 style="font-size:30px">قیادت سیریز — 5 کتابیں</h2>
   <p class="bk-sec-lead">سیلز کا فن، کارپوریٹ کلچر، بزنس قیادت، ٹیم سازی اور گاہک کا اعتماد — عرفان اسلم و عمران اسلم کی مشترکہ سیریز۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-51">
@@ -2459,7 +2508,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     <p class="bk-card-links"><a class="lnk" href="../samples/b55.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-55.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
 </article></div>
-</div></section><section id="faq" style="padding-top:34px"><div class="wrap">
+</div></section><section id="faq" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">سوالات</span><h2 style="font-size:30px">خریدنے سے پہلے — عام سوالات</h2>
   <p class="bk-sec-lead">جو باتیں خریدنے سے پہلے پوچھی جاتی ہیں — وہی جواب جو پالیسیوں میں لکھے ہیں، مختصر یہیں۔</p></div>
   <div class="bk-faq">
@@ -2471,7 +2520,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
   <div class="note rv" style="margin-top:20px">مکمل تفصیل: <a href="refund.html" style="color:var(--sea2)">واپسی و تبدیلی</a> · <a href="delivery.html" style="color:var(--sea2)">ترسیل و رسائی</a> · <a href="terms.html" style="color:var(--sea2)">خرید کی شرائط</a></div>
 </div></section>
-<section style="padding-top:8px"><div class="wrap">
+<section style="padding-top:8px" class="sec-dark sec-sea"><div class="wrap">
   <div class="big-cta rv"><span class="eyebrow">مصنف</span><h2>عمران اسلم</h2><p>AIDE کے بانی — لائف کوچ و ٹرینر۔ یہ شیلف اصل کوچنگ کے کمروں اور پاکستانی گھروں سے نکلی ہے: وہی کمرے، وہی سوالات، اب کاغذ پر۔</p><a class="btn ghost magnetic" href="about.html">عمران کا مزید تعارف</a></div>
 </div></section>
 
@@ -2508,7 +2557,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 (function(){function go(){var m=/^#book(\d+)$/.exec(location.hash||'');if(m){var q=location.search||'';location.replace('book-'+m[1]+'.html'+q);}}go();window.addEventListener('hashchange',go);})();
 </script>
 
-<section style="padding-top:8px"><div class="wrap"><div class="closing rv" style="margin-top:44px">
+<section style="padding-top:8px" class="sec-light"><div class="wrap"><div class="closing rv" style="margin-top:44px">
     <div class="closing-in"><h2>گفتگو سے آغاز کریں۔</h2><p>وٹس ایپ پر پندرہ مفت منٹ۔ جو دل میں ہے کہیں — ہم مل کر ایماندارانہ اگلا قدم تلاش کریں گے، چاہے وہ قدم ہم نہ ہوں۔</p><div class="cta-row"><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">وٹس ایپ پر آغاز کریں ↗</a><span class="cta-note">blugul1@gmail.com · بھمبر، آزاد کشمیر</span></div></div>
   </div>
 </div></section>

@@ -1293,6 +1293,55 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 .bp-duo{display:flex;flex:none}
 .bp-duo img:last-child{margin-inline-start:-18px}
 
+/* ===== Alternating sections: pearl glass / navy / sea (lab experiment, 4 Dec 2026) =====
+   Rhythm set by tag_sections() in build.py: hero stays, then light, dark, light...
+   Light = pearl white with drifting sea/blue aurora blobs and floating frosted
+   glass cards. Dark alternates a navy wash and a sea wash over the fixed aurora. */
+.sec-dark{position:relative;z-index:1;background:linear-gradient(180deg,rgba(10,26,59,.42),rgba(10,26,59,.10) 55%,rgba(10,26,59,0) 100%)}
+.sec-dark.sec-sea{background:radial-gradient(58vw 34vw at 88% -8%,rgba(61,171,148,.17),transparent 60%),radial-gradient(42vw 30vw at 4% 108%,rgba(38,84,168,.20),transparent 60%),linear-gradient(180deg,rgba(7,30,42,.45),rgba(7,30,42,.10) 55%,rgba(7,30,42,0) 100%)}
+.sec-light{position:relative;z-index:1;overflow:hidden;color:#12263D;--ink:#12263D;--muted:#48637F;--line:rgba(18,38,61,.15);--glass:rgba(255,255,255,.55);--glass-brd:rgba(255,255,255,.78);background:linear-gradient(180deg,#FDFEFF 0%,#F3F8FA 52%,#EDF3F6 100%)}
+.sec-light::before{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:46vw;height:46vw;background:radial-gradient(circle,rgba(61,171,148,.30),transparent 65%);top:-18vw;inset-inline-end:-12vw;animation:drift1 26s ease-in-out infinite alternate}
+.sec-light::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:38vw;height:38vw;background:radial-gradient(circle,rgba(38,84,168,.24),transparent 65%);bottom:-18vw;inset-inline-start:-10vw;animation:drift2 32s ease-in-out infinite alternate}
+/* floating frosted glass surfaces */
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(18,38,61,.05)}
+@keyframes secFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:secFloat 7.5s ease-in-out infinite}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n+2){animation-delay:-2.6s}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n){animation-delay:-5.1s}
+.sec-light .bk-card:hover,.sec-light .bk-bundle:hover,.sec-light .book-card:hover,.sec-light .prog:hover,.sec-light .pd-card:hover,.sec-light .mini-card:hover{box-shadow:0 28px 56px rgba(10,26,59,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(18,38,61,.05)}
+/* text and control overrides for the light ground */
+.sec-light .stat b{color:#0E2233}
+.sec-light .prog-btn.on{color:#0E2233}
+.sec-light .eyebrow{color:#8A6D14}
+.sec-light .eyebrow::before{background:#8A6D14}
+.sec-light .pd-sec-head .eyebrow{color:#1F7A66}
+.sec-light .pd-sec-head .eyebrow::before{background:#1F7A66}
+.sec-light .pd-num,.sec-light .pd-sec-head h2,.sec-light .pd-card h3,.sec-light .pd-band-item h3{color:#0E2233}
+.sec-light .book-line a,.sec-light .bk-card-links a,.sec-light .pd-band-link a,.sec-light .bp-rung a,.sec-light .btn.in-cart{color:#1F7A66}
+.sec-light .pd-band-item h3 a{border-bottom-color:rgba(31,122,102,.5)}
+.sec-light .pd-band-link a{border-bottom-color:rgba(31,122,102,.4)}
+.sec-light .sg-table td:last-child,.sec-light .sg-table th:last-child{color:#1F7A66}
+.sec-light .bp-rung.here{background:linear-gradient(180deg,rgba(61,171,148,.22),rgba(255,255,255,.5));border-color:#2E9B82}
+.sec-light .bp-select{background:#fff;color:#12263D;border-color:rgba(18,38,61,.22)}
+.sec-light .sg-field input,.sec-light .sg-field select,.sec-light .sg-field textarea{background:rgba(255,255,255,.78);border-color:rgba(18,38,61,.20)}
+.sec-light .sg-field input::placeholder,.sec-light .sg-field textarea::placeholder{color:rgba(18,38,61,.45)}
+.sec-light .lead-form input{background:rgba(255,255,255,.75);border-color:rgba(18,38,61,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.sec-light .lead-form input::placeholder{color:rgba(18,38,61,.45);opacity:1}
+.sec-light .lead-form input:focus{border-color:rgba(31,122,102,.7)}
+.sec-light .big-cta{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .bk-price,.sec-light .js-price{color:#0E2233}
+.sec-light .bk-price .was,.sec-light .js-price .was{color:#7A8CA3}
+@media (prefers-reduced-motion:reduce){.sec-light::before,.sec-light::after{animation:none}.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:none}}
+@media (prefers-reduced-transparency:reduce){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:rgba(255,255,255,.94)}}
+/* light-section refinements after first visual pass */
+.sec-light{--bronze:#8A6D14;--gold:#9A7B1E;--pd-onsoft:#48637F;--pd-on:#12263D}
+.sec-light .pd-knum,.sec-light .pd-card .pd-wk,.sec-light .pd-card h3 .pd-lat{color:#1F7A66}
+.sec-light button.pd-pillar[aria-pressed="true"]{background:linear-gradient(180deg,rgba(61,171,148,.24),rgba(255,255,255,.55))}
+.sec-light .pd-outcome{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92)}
+.sec-light .closing{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .closing h2{color:#fff}
+
 /* INTEREST (owner 2026-11-23) — "I'm interested" programme waitlist modal. Prefix int- (zero collisions, verified 2026-11-23). */
 .int-overlay{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,10,24,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .int-overlay.int-open{display:flex}
@@ -1402,29 +1451,29 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 </div></section>
 <div class="pd-body">
   <div class="pd-stats-sec"><div class="wrap"><div class="pd-stats"><div class="pd-stat rv"><div class="pd-num" dir="ltr">08</div><div class="pd-lbl">أسابيع — رحلة التدريب الكاملة</div></div><div class="pd-stat rv"><div class="pd-num" dir="ltr">04</div><div class="pd-lbl">أركان الأسوة — الفهم، الإخلاص، الحكمة، المساءلة</div></div><div class="pd-stat rv"><div class="pd-num" dir="ltr">16</div><div class="pd-lbl">ساعة تدريب مباشر</div></div><div class="pd-stat rv"><div class="pd-num" dir="ltr">360°</div><div class="pd-lbl">تغذية راجعة ومشروع تخرّج</div></div></div></div></div>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-dark"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">The Three Layers</span><h2>طبقات البرنامج الثلاث</h2><p>كل أسبوع يسير على الطبقات الثلاث نفسها — أولًا الأساس، ثم الفهم، وأخيرًا ميدان التطبيق.</p></div>
     <div class="pd-cards3"><div class="pd-card rv"><div class="pd-knum" dir="ltr">LAYER 01</div><h3>الطبقة 1 — الأساس</h3><p>القرآن والسنة الصحيحة والسيرة الموثوقة — جذر البرنامج الحقيقي؛ كل مبدأ يؤخذ من هنا أولًا.</p></div><div class="pd-card rv"><div class="pd-knum" dir="ltr">LAYER 02</div><h3>الطبقة 2 — الشرح</h3><p>علم نفس القيادة الحديث — للشرح فقط، لا ليحل محل الأساس. إنه نورٌ لا يغيّر الطريق.</p></div><div class="pd-card rv"><div class="pd-knum" dir="ltr">LAYER 03</div><h3>الطبقة 3 — التطبيق</h3><p>العمل الميداني والتغذية الراجعة ومخططك الشخصي — ما تتعلمه تختبره في الأسبوع نفسه، في فريقك وبيئتك.</p></div></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">USWA Framework</span><h2>أركان الأسوة الأربعة</h2><p>اختر ركنًا — ستبرز أسابيعه في الجدول أدناه.</p></div>
     <div class="pd-cards4"><button type="button" class="pd-card pd-pillar rv" data-pillar="u" data-name="الفهم" data-weeks="الأسبوعان 1 و3" aria-pressed="false"><div class="pd-knum" dir="ltr">01 · U</div><h3>الفهم <span class="pd-lat" dir="ltr">Understanding</span></h3><p>قراءة الناس والسياقات واللحظات قبل أن تقرر.</p><div class="pd-wk">الأسبوعان 1 و3</div></button><button type="button" class="pd-card pd-pillar rv" data-pillar="s" data-name="الإخلاص" data-weeks="الأسبوع 2" aria-pressed="false"><div class="pd-knum" dir="ltr">02 · S</div><h3>الإخلاص <span class="pd-lat" dir="ltr">Sincerity</span></h3><p>صفاء النية ومحاسبة النفس — القيادة تبدأ من هنا.</p><div class="pd-wk">الأسبوع 2</div></button><button type="button" class="pd-card pd-pillar rv" data-pillar="w" data-name="الحكمة" data-weeks="الأسابيع 4–7" aria-pressed="false"><div class="pd-knum" dir="ltr">03 · W</div><h3>الحكمة <span class="pd-lat" dir="ltr">Wisdom</span></h3><p>الشورى والقرارات الصعبة وبناء الفرق وحسن التوقيت.</p><div class="pd-wk">الأسابيع 4–7</div></button><button type="button" class="pd-card pd-pillar rv" data-pillar="a" data-name="المساءلة" data-weeks="الأسبوع 8" aria-pressed="false"><div class="pd-knum" dir="ltr">04 · A</div><h3>المساءلة <span class="pd-lat" dir="ltr">Accountability</span></h3><p>المحاسبة وسماع التغذية الراجعة والعمل بها — المحطة الأخيرة.</p><div class="pd-wk">الأسبوع 8</div></button></div>
     <p class="pd-pillar-note" id="pdPillarNote" data-tmpl="الركن المختار: {name} — أسابيعه {weeks} مبرزة في الجدول. انقر مجددًا لإلغاء الاختيار.">لم يُختر أي ركن بعد — الأركان الأربعة معًا ترسم خريطة الأسابيع الثمانية كاملةً.</p>
   </div></section>
-  <section class="pd-sec" id="pd-schedule"><div class="wrap">
+  <section class="pd-sec sec-dark sec-sea" id="pd-schedule"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">The 8 Weeks</span><h2>ثمانية أسابيع، خطوة بخطوة</h2><p>كل أسبوع خطوة — من الأساس إلى المساءلة.</p></div>
     <div class="pd-sched-card rv"><div class="pd-sched-row" data-pillar="u"><span class="pd-wk-num" dir="ltr">1</span><span class="pd-wk-title">الأساس — النموذج النبوي في القيادة (القرآن 33:21)</span><span class="pd-tag">الفهم</span></div><div class="pd-sched-row" data-pillar="s"><span class="pd-wk-num" dir="ltr">2</span><span class="pd-wk-title">الإخلاص — النية والأمانة ومحاسبة النفس</span><span class="pd-tag">الإخلاص</span></div><div class="pd-sched-row" data-pillar="u"><span class="pd-wk-num" dir="ltr">3</span><span class="pd-wk-title">الفهم — قراءة القلوب والسياقات واللحظات</span><span class="pd-tag">الفهم</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">4</span><span class="pd-wk-title">الحكمة 1 — الشورى كنظام لاتخاذ القرار</span><span class="pd-tag">الحكمة</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">5</span><span class="pd-wk-title">الحكمة 2 — النزاع والتفويض والقرارات الصعبة في ضوء السيرة</span><span class="pd-tag">الحكمة</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">6</span><span class="pd-wk-title">الحكمة 3 — بناء فرق تدوم بعد القائد</span><span class="pd-tag">الحكمة</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">7</span><span class="pd-wk-title">الحكمة 4 — الشجاعة والصبر وحسن التوقيت</span><span class="pd-tag">الحكمة</span></div><div class="pd-sched-row" data-pillar="a"><span class="pd-wk-num" dir="ltr">8</span><span class="pd-wk-title">المساءلة — المحاسبة والتغذية الراجعة 360 والمخطط الشخصي</span><span class="pd-tag">المساءلة</span></div><a class="pd-sched-strip" href="https://wa.me/923309222029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%21%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A%D8%A9%20%28PLDP%29." target="_blank" rel="noopener">تواصل معنا لحجز مقعد في الدفعة القادمة ←</a></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Measured Growth</span><h2>نموٌّ يمكن قياسه</h2><p>في هذا البرنامج لا يُقاس النمو بالشعور، بل بالمرآة والتغذية الراجعة.</p></div>
     <div class="pd-band rv"><div class="pd-band-item"><h3><a href="assessments.html">مرآة القيادة الأسوة</a></h3><p>في البداية والنهاية — 20 سلوكًا، أربعة أركان. ضع خريطة اليوم الأول بجانب خريطة اليوم الأخير وترى الفرق بنفسك.</p></div><div class="pd-band-item"><h3>تغذية راجعة 360° — الدورة الكاملة</h3><p>قيادتك بعيون من حولك — ثم خطة للعمل بتلك التغذية.</p></div><div class="pd-band-item"><h3>مشروع التخرج: مخطط قيادتي النبوية</h3><p>في الختام يقدّم كل مشارك مخططه الشخصي — ما تعلّمه، محوَّلًا إلى خريطة لميدانه.</p></div></div>
     <p class="pd-band-link rv"><a href="assessments.html">جرّب المرآة الآن — مركز التقييم</a></p>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-dark"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Outcomes</span><h2>في الختام، ستكون قادرًا على</h2></div>
     <div class="pd-outcomes"><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>تؤسس قيادتك على نموذج الأسوة: الفهم، الإخلاص، الحكمة، المساءلة</p></div><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>تدير عملية قرار قائمة على الشورى في فريقك</p></div><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>تكمل دورة تغذية راجعة شاملة (360) وتعمل بنتائجها</p></div><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>تقدّم «مخطط القيادة النبوية» الخاص بك مشروعَ تخرّج</p></div></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Fees</span><h2>الرسوم</h2><p>البرنامج واحد في كلتا الحالتين — الفرق الوحيد هو توقيت الحجز.</p></div>
     <div class="pd-fees">
       <div class="pd-fee-card pd-fee-early rv"><span class="pd-fee-tag">الخيار الأفضل</span><div class="pd-fee-name">الحجز المبكر</div><div class="pd-fee-price" dir="ltr"><span dir="ltr">36,000</span> <small>روبية</small></div><ul><li>8 جلسات مباشرة (أسبوعيًا، ساعتان)</li><li>عمل ميداني أسبوعي</li><li>دليل المشارك الكامل</li><li>مرآة الأسوة + تغذية 360 (في البداية والنهاية)</li><li>مخطط التخرج</li></ul><a class="btn pd-btn-sea" href="https://wa.me/923309222029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%21%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A%D8%A9%20%28PLDP%29." target="_blank" rel="noopener">اسأل عن الحجز المبكر — واتساب</a></div>
@@ -1432,7 +1481,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
     </div>
     <p class="pd-fee-note rv">رسوم الحجز المبكر 36,000 روبية — أكّد التوفر الحالي وتاريخ الإغلاق عبر واتساب.</p>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-dark sec-sea"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Who It Is For</span><h2>لمن هذا البرنامج</h2></div>
     <div class="pd-who-grid">
       <div class="pd-card rv"><h3>لمن هذا</h3><p>المهنيون والمؤسسون وقادة المجتمع — ممن يحملون مسؤولية الآخرين ويريدون أن تتشكل قيادتهم في ضوء المثال النبوي.</p></div>
@@ -1440,7 +1489,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
     </div>
     <div class="pd-trainer rv"><span class="pd-avatar" dir="ltr">IA</span><p>المدرّب: عمران أسلم — مدرّب حياة ومدرّب، مؤسس AIDE</p></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">FAQ</span><h2>أسئلة شائعة</h2></div>
     <div class="pd-faq"><div class="faq-item"><button class="faq-q" aria-expanded="false">ما لغة البرنامج؟<span class="arr">+</span></button><div class="faq-a"><div>بالأردية بالكامل؛ وتُعطى المصطلحات بين قوسين بالإنجليزية عند الحاجة.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">كم من الوقت يتطلب أسبوعيًا؟<span class="arr">+</span></button><div class="faq-a"><div>جلسة مباشرة لمدة ساعتين + نحو 30 إلى 60 دقيقة من العمل الميداني.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">هل هو محاضرات فقط؟<span class="arr">+</span></button><div class="faq-a"><div>لا؛ كل أسبوع يتطلب عملًا ميدانيًا وتغذية راجعة وممارسة — والجزء الأكبر من الجلسة قائم على المشاركة.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">هل أحصل على شهادة؟<span class="arr">+</span></button><div class="faq-a"><div>نعم — عند إكمال الحضور وأوراق العمل ومشروع التخرج.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">كيف أحصل على الحجز المبكر؟<span class="arr">+</span></button><div class="faq-a"><div>رسوم الحجز المبكر 36,000 روبية؛ أكّد التوفر والموعد النهائي عبر واتساب.</div></div></div></div>
   </div></section>
@@ -1455,7 +1504,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 </div>
 </main>
 
-<section style="padding-top:8px"><div class="wrap"><div class="closing rv" style="margin-top:44px">
+<section style="padding-top:8px" class="sec-dark"><div class="wrap"><div class="closing rv" style="margin-top:44px">
     <div class="closing-in"><h2>ابدأ بمحادثة.</h2><p>خمس عشرة دقيقة مجانية على واتساب. قل ما يدور في ذهنك — وسنجد معًا الخطوة الصادقة التالية، حتى لو لم تكن نحن.</p><div class="cta-row"><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">ابدأ على واتساب ↗</a><span class="cta-note">blugul1@gmail.com · بهمبر، آزاد كشمير</span></div></div>
   </div>
 </div></section>

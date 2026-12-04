@@ -1293,6 +1293,55 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 .bp-duo{display:flex;flex:none}
 .bp-duo img:last-child{margin-inline-start:-18px}
 
+/* ===== Alternating sections: pearl glass / navy / sea (lab experiment, 4 Dec 2026) =====
+   Rhythm set by tag_sections() in build.py: hero stays, then light, dark, light...
+   Light = pearl white with drifting sea/blue aurora blobs and floating frosted
+   glass cards. Dark alternates a navy wash and a sea wash over the fixed aurora. */
+.sec-dark{position:relative;z-index:1;background:linear-gradient(180deg,rgba(10,26,59,.42),rgba(10,26,59,.10) 55%,rgba(10,26,59,0) 100%)}
+.sec-dark.sec-sea{background:radial-gradient(58vw 34vw at 88% -8%,rgba(61,171,148,.17),transparent 60%),radial-gradient(42vw 30vw at 4% 108%,rgba(38,84,168,.20),transparent 60%),linear-gradient(180deg,rgba(7,30,42,.45),rgba(7,30,42,.10) 55%,rgba(7,30,42,0) 100%)}
+.sec-light{position:relative;z-index:1;overflow:hidden;color:#12263D;--ink:#12263D;--muted:#48637F;--line:rgba(18,38,61,.15);--glass:rgba(255,255,255,.55);--glass-brd:rgba(255,255,255,.78);background:linear-gradient(180deg,#FDFEFF 0%,#F3F8FA 52%,#EDF3F6 100%)}
+.sec-light::before{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:46vw;height:46vw;background:radial-gradient(circle,rgba(61,171,148,.30),transparent 65%);top:-18vw;inset-inline-end:-12vw;animation:drift1 26s ease-in-out infinite alternate}
+.sec-light::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:38vw;height:38vw;background:radial-gradient(circle,rgba(38,84,168,.24),transparent 65%);bottom:-18vw;inset-inline-start:-10vw;animation:drift2 32s ease-in-out infinite alternate}
+/* floating frosted glass surfaces */
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(18,38,61,.05)}
+@keyframes secFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:secFloat 7.5s ease-in-out infinite}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n+2){animation-delay:-2.6s}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n){animation-delay:-5.1s}
+.sec-light .bk-card:hover,.sec-light .bk-bundle:hover,.sec-light .book-card:hover,.sec-light .prog:hover,.sec-light .pd-card:hover,.sec-light .mini-card:hover{box-shadow:0 28px 56px rgba(10,26,59,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(18,38,61,.05)}
+/* text and control overrides for the light ground */
+.sec-light .stat b{color:#0E2233}
+.sec-light .prog-btn.on{color:#0E2233}
+.sec-light .eyebrow{color:#8A6D14}
+.sec-light .eyebrow::before{background:#8A6D14}
+.sec-light .pd-sec-head .eyebrow{color:#1F7A66}
+.sec-light .pd-sec-head .eyebrow::before{background:#1F7A66}
+.sec-light .pd-num,.sec-light .pd-sec-head h2,.sec-light .pd-card h3,.sec-light .pd-band-item h3{color:#0E2233}
+.sec-light .book-line a,.sec-light .bk-card-links a,.sec-light .pd-band-link a,.sec-light .bp-rung a,.sec-light .btn.in-cart{color:#1F7A66}
+.sec-light .pd-band-item h3 a{border-bottom-color:rgba(31,122,102,.5)}
+.sec-light .pd-band-link a{border-bottom-color:rgba(31,122,102,.4)}
+.sec-light .sg-table td:last-child,.sec-light .sg-table th:last-child{color:#1F7A66}
+.sec-light .bp-rung.here{background:linear-gradient(180deg,rgba(61,171,148,.22),rgba(255,255,255,.5));border-color:#2E9B82}
+.sec-light .bp-select{background:#fff;color:#12263D;border-color:rgba(18,38,61,.22)}
+.sec-light .sg-field input,.sec-light .sg-field select,.sec-light .sg-field textarea{background:rgba(255,255,255,.78);border-color:rgba(18,38,61,.20)}
+.sec-light .sg-field input::placeholder,.sec-light .sg-field textarea::placeholder{color:rgba(18,38,61,.45)}
+.sec-light .lead-form input{background:rgba(255,255,255,.75);border-color:rgba(18,38,61,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.sec-light .lead-form input::placeholder{color:rgba(18,38,61,.45);opacity:1}
+.sec-light .lead-form input:focus{border-color:rgba(31,122,102,.7)}
+.sec-light .big-cta{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .bk-price,.sec-light .js-price{color:#0E2233}
+.sec-light .bk-price .was,.sec-light .js-price .was{color:#7A8CA3}
+@media (prefers-reduced-motion:reduce){.sec-light::before,.sec-light::after{animation:none}.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:none}}
+@media (prefers-reduced-transparency:reduce){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:rgba(255,255,255,.94)}}
+/* light-section refinements after first visual pass */
+.sec-light{--bronze:#8A6D14;--gold:#9A7B1E;--pd-onsoft:#48637F;--pd-on:#12263D}
+.sec-light .pd-knum,.sec-light .pd-card .pd-wk,.sec-light .pd-card h3 .pd-lat{color:#1F7A66}
+.sec-light button.pd-pillar[aria-pressed="true"]{background:linear-gradient(180deg,rgba(61,171,148,.24),rgba(255,255,255,.55))}
+.sec-light .pd-outcome{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92)}
+.sec-light .closing{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .closing h2{color:#fff}
+
 </style>
 </head>
 <body class="">
@@ -1371,7 +1420,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     <div><b>Imran Aslam</b><span>Founder, AIDE · Coach and Counsellor</span><p>Written from real coaching rooms and Pakistani homes — no imported theory, no lecture tone.</p></div>
   </div>
 </div></section>
-<section style="padding-top:14px"><div class="wrap detail-grid">
+<section style="padding-top:14px" class="sec-light"><div class="wrap detail-grid">
   <div>
     <div class="sec-head rv"><h2>Who this book is for</h2></div>
     <p class="bp-who rv">A practical path for the household budget, saving, debt, and avoiding waste, with Islamic principles and the family&#x27;s real income kept in view. For homes where the month&#x27;s accounts fall apart at the end.</p>
@@ -1401,7 +1450,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     <p class="bp-digital">The opening pages of this book are open for reading.</p>
   </aside>
 </div></section>
-<section style="padding-top:20px"><div class="wrap">
+<section style="padding-top:20px" class="sec-dark"><div class="wrap">
   <div class="sec-head rv"><h2>Where this book sits</h2><p>AIDE works as a ladder. Each step is complete on its own, and each one opens the next.</p></div>
   <div class="bp-ladder rv">
       <div class="bp-rung"><span class="bp-rung-k">1</span><h3>Free assessment</h3><p>Begin with a short self-assessment and see your own pattern clearly.</p><a href="assessments.html">Take a free assessment</a></div>
@@ -1410,11 +1459,11 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
       <div class="bp-rung"><span class="bp-rung-k">4</span><h3>1:1 coaching</h3><p>Work on your own situation directly, one conversation at a time.</p><a href="coaching.html">Book a free discovery call</a></div>
     </div>
 </div></section>
-<section style="padding-top:20px"><div class="wrap bk-faq">
+<section style="padding-top:20px" class="sec-light"><div class="wrap bk-faq">
   <div class="sec-head rv"><h2>Questions, answered</h2></div>
   <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is this medical or psychological treatment?<span class="arr">+</span></button><div class="faq-a"><div>No. This is a book for reflection and daily practice, written from coaching experience. It does not diagnose or treat any condition. If you need clinical care, please see a qualified professional — and if anyone at home is in danger, contact your local emergency services first.</div></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">How do I receive the book?<span class="arr">+</span></button><div class="faq-a"><div>Order on WhatsApp and pay by JazzCash, Easypaisa, or bank transfer. Once payment is confirmed, your files are sent on WhatsApp — usually within hours, on busy days the next working day.</div></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What do I receive?<span class="arr">+</span></button><div class="faq-a"><div>Four formats of the same book — print PDF, mobile PDF, EPUB, and DOCX — plus the free workbook. The files are watermarked for your personal use.</div></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Can I read before buying?<span class="arr">+</span></button><div class="faq-a"><div>Yes. The opening pages — the introduction and the first chapters — are open for reading on this site, free.</div></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is the workbook included?<span class="arr">+</span></button><div class="faq-a"><div>Yes. A free workbook comes with every AIDE book, with exercises for each chapter.</div></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What if a file is faulty?<span class="arr">+</span></button><div class="faq-a"><div>If a file is damaged or the wrong book arrives, a fresh copy is sent first. If our mistake cannot be fixed, the full amount is refunded within 7 days.</div></div></div>
 </div></section>
-<section style="padding-top:20px"><div class="wrap">
+<section style="padding-top:20px" class="sec-dark sec-sea"><div class="wrap">
   <div class="sec-head rv"><h2>More from Home, Relationships &amp; Character</h2></div>
   <div class="bk-grid"><article class="bk-card rv">
         <a class="bk-card-cover" href="book-10.html"><img loading="lazy" decoding="async" src="covers/b10.webp" alt="باپ ہونا کافی نہیں"></a>
@@ -1443,14 +1492,14 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
       </article></div>
   <div class="bp-bundle-cta rv"><div><h3>Save with the bundle: Home, Relationships &amp; Character</h3><p class="bk-price rv js-price" data-fmt="sentence" data-loc="en" data-regular="9510" data-opening="7608">Opening price: Rs 7,608 (14 November – 31 December 2026) · Regular price: Rs 9,510</p></div><a class="btn magnetic" href="bundle-ghar.html">View the bundle</a></div>
 </div></section>
-<section style="padding-top:8px"><div class="wrap"><div class="closing rv">
+<section style="padding-top:8px" class="sec-light"><div class="wrap"><div class="closing rv">
   <div class="closing-in"><h2>Begin with the opening pages</h2><p>Read first. If the book speaks to your home, order it on WhatsApp — and if you would rather talk it through, the first 15-minute discovery call is free.</p>
   <div class="cta-row"><a class="btn magnetic" href="samples/b9.html">Read the opening pages</a><a class="btn ghost magnetic" href="coaching.html">Book a free discovery call</a></div></div>
 </div></div></section>
 
 </main>
 
-<section style="padding-top:8px"><div class="wrap"><div class="closing rv" style="margin-top:44px">
+<section style="padding-top:8px" class="sec-dark"><div class="wrap"><div class="closing rv" style="margin-top:44px">
     <div class="closing-in"><h2>Start with a conversation.</h2><p>Fifteen free minutes on WhatsApp. Say what is on your mind — we will find the honest next step together, even if that step is not us.</p><div class="cta-row"><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">Start on WhatsApp ↗</a><span class="cta-note">blugul1@gmail.com · Bhimber, Azad Kashmir</span></div></div>
   </div>
 </div></section>

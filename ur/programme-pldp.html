@@ -1293,6 +1293,55 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 .bp-duo{display:flex;flex:none}
 .bp-duo img:last-child{margin-inline-start:-18px}
 
+/* ===== Alternating sections: pearl glass / navy / sea (lab experiment, 4 Dec 2026) =====
+   Rhythm set by tag_sections() in build.py: hero stays, then light, dark, light...
+   Light = pearl white with drifting sea/blue aurora blobs and floating frosted
+   glass cards. Dark alternates a navy wash and a sea wash over the fixed aurora. */
+.sec-dark{position:relative;z-index:1;background:linear-gradient(180deg,rgba(10,26,59,.42),rgba(10,26,59,.10) 55%,rgba(10,26,59,0) 100%)}
+.sec-dark.sec-sea{background:radial-gradient(58vw 34vw at 88% -8%,rgba(61,171,148,.17),transparent 60%),radial-gradient(42vw 30vw at 4% 108%,rgba(38,84,168,.20),transparent 60%),linear-gradient(180deg,rgba(7,30,42,.45),rgba(7,30,42,.10) 55%,rgba(7,30,42,0) 100%)}
+.sec-light{position:relative;z-index:1;overflow:hidden;color:#12263D;--ink:#12263D;--muted:#48637F;--line:rgba(18,38,61,.15);--glass:rgba(255,255,255,.55);--glass-brd:rgba(255,255,255,.78);background:linear-gradient(180deg,#FDFEFF 0%,#F3F8FA 52%,#EDF3F6 100%)}
+.sec-light::before{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:46vw;height:46vw;background:radial-gradient(circle,rgba(61,171,148,.30),transparent 65%);top:-18vw;inset-inline-end:-12vw;animation:drift1 26s ease-in-out infinite alternate}
+.sec-light::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:38vw;height:38vw;background:radial-gradient(circle,rgba(38,84,168,.24),transparent 65%);bottom:-18vw;inset-inline-start:-10vw;animation:drift2 32s ease-in-out infinite alternate}
+/* floating frosted glass surfaces */
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(18,38,61,.05)}
+@keyframes secFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:secFloat 7.5s ease-in-out infinite}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n+2){animation-delay:-2.6s}
+.sec-light :is(.bk-card,.bk-bundle,.book-card,.bp-rung,.sg-card,.pd-card,.mini-card,.prog,.quiz-card,.write-card,.stats-cards .stat):nth-child(3n){animation-delay:-5.1s}
+.sec-light .bk-card:hover,.sec-light .bk-bundle:hover,.sec-light .book-card:hover,.sec-light .prog:hover,.sec-light .pd-card:hover,.sec-light .mini-card:hover{box-shadow:0 28px 56px rgba(10,26,59,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(18,38,61,.05)}
+/* text and control overrides for the light ground */
+.sec-light .stat b{color:#0E2233}
+.sec-light .prog-btn.on{color:#0E2233}
+.sec-light .eyebrow{color:#8A6D14}
+.sec-light .eyebrow::before{background:#8A6D14}
+.sec-light .pd-sec-head .eyebrow{color:#1F7A66}
+.sec-light .pd-sec-head .eyebrow::before{background:#1F7A66}
+.sec-light .pd-num,.sec-light .pd-sec-head h2,.sec-light .pd-card h3,.sec-light .pd-band-item h3{color:#0E2233}
+.sec-light .book-line a,.sec-light .bk-card-links a,.sec-light .pd-band-link a,.sec-light .bp-rung a,.sec-light .btn.in-cart{color:#1F7A66}
+.sec-light .pd-band-item h3 a{border-bottom-color:rgba(31,122,102,.5)}
+.sec-light .pd-band-link a{border-bottom-color:rgba(31,122,102,.4)}
+.sec-light .sg-table td:last-child,.sec-light .sg-table th:last-child{color:#1F7A66}
+.sec-light .bp-rung.here{background:linear-gradient(180deg,rgba(61,171,148,.22),rgba(255,255,255,.5));border-color:#2E9B82}
+.sec-light .bp-select{background:#fff;color:#12263D;border-color:rgba(18,38,61,.22)}
+.sec-light .sg-field input,.sec-light .sg-field select,.sec-light .sg-field textarea{background:rgba(255,255,255,.78);border-color:rgba(18,38,61,.20)}
+.sec-light .sg-field input::placeholder,.sec-light .sg-field textarea::placeholder{color:rgba(18,38,61,.45)}
+.sec-light .lead-form input{background:rgba(255,255,255,.75);border-color:rgba(18,38,61,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.sec-light .lead-form input::placeholder{color:rgba(18,38,61,.45);opacity:1}
+.sec-light .lead-form input:focus{border-color:rgba(31,122,102,.7)}
+.sec-light .big-cta{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .bk-price,.sec-light .js-price{color:#0E2233}
+.sec-light .bk-price .was,.sec-light .js-price .was{color:#7A8CA3}
+@media (prefers-reduced-motion:reduce){.sec-light::before,.sec-light::after{animation:none}.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .book-card,.sec-light .bp-rung,.sec-light .sg-card,.sec-light .pd-card,.sec-light .mini-card,.sec-light .prog,.sec-light .quiz-card,.sec-light .write-card,.sec-light .stats-cards .stat{animation:none}}
+@media (prefers-reduced-transparency:reduce){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sec-light .bk-card,.sec-light .bk-bundle,.sec-light .bk-gift,.sec-light .bk-open,.sec-light .book-card,.sec-light .book-panel,.sec-light .bp-buy,.sec-light .bp-founder,.sec-light .bp-bundle-cta,.sec-light .bp-rung,.sec-light .bp-steps li,.sec-light .fact-box,.sec-light .sg-card,.sec-light .sg-cohort,.sec-light .pd-card,.sec-light .pd-lead-card,.sec-light .stats-cards .stat,.sec-light .panel,.sec-light .quiz-card,.sec-light .write-card,.sec-light .mini-card,.sec-light .prog,.sec-light .step,.sec-light .note,.sec-light .atomic,.sec-light .faq-item,.sec-light .card{background:rgba(255,255,255,.94)}}
+/* light-section refinements after first visual pass */
+.sec-light{--bronze:#8A6D14;--gold:#9A7B1E;--pd-onsoft:#48637F;--pd-on:#12263D}
+.sec-light .pd-knum,.sec-light .pd-card .pd-wk,.sec-light .pd-card h3 .pd-lat{color:#1F7A66}
+.sec-light button.pd-pillar[aria-pressed="true"]{background:linear-gradient(180deg,rgba(61,171,148,.24),rgba(255,255,255,.55))}
+.sec-light .pd-outcome{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92)}
+.sec-light .closing{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
+.sec-light .closing h2{color:#fff}
+
 /* INTEREST (owner 2026-11-23) — "I'm interested" programme waitlist modal. Prefix int- (zero collisions, verified 2026-11-23). */
 .int-overlay{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,10,24,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .int-overlay.int-open{display:flex}
@@ -1402,29 +1451,29 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 </div></section>
 <div class="pd-body">
   <div class="pd-stats-sec"><div class="wrap"><div class="pd-stats"><div class="pd-stat rv"><div class="pd-num" dir="ltr">08</div><div class="pd-lbl">ہفتے — مکمل تربیتی سفر</div></div><div class="pd-stat rv"><div class="pd-num" dir="ltr">04</div><div class="pd-lbl">USWA ستون — فہم، اخلاص، حکمت، احتساب</div></div><div class="pd-stat rv"><div class="pd-num" dir="ltr">16</div><div class="pd-lbl">گھنٹے لائیو تربیت</div></div><div class="pd-stat rv"><div class="pd-num" dir="ltr">360°</div><div class="pd-lbl">فیڈ بیک و کیپ اسٹون</div></div></div></div></div>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-dark"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">The Three Layers</span><h2>پروگرام کی تین تہیں</h2><p>ہر ہفتہ انہی تین تہوں پر چلتا ہے — پہلے بنیاد، پھر سمجھ، اور آخر میں میدانِ عمل۔</p></div>
     <div class="pd-cards3"><div class="pd-card rv"><div class="pd-knum" dir="ltr">LAYER 01</div><h3>تہہ 1 — بنیاد</h3><p>قرآن، مستند سنت اور معتبر سیرت — پروگرام کی اصل جڑ یہی ہے، اور ہر اصول پہلے یہیں سے لیا جاتا ہے۔</p></div><div class="pd-card rv"><div class="pd-knum" dir="ltr">LAYER 02</div><h3>تہہ 2 — توضیح</h3><p>جدید قیادت کی نفسیات — صرف سمجھانے کے لیے، بنیاد کے بدلے نہیں۔ یہ روشنی ہے، راستہ نہیں بدلتی۔</p></div><div class="pd-card rv"><div class="pd-knum" dir="ltr">LAYER 03</div><h3>تہہ 3 — عمل</h3><p>فیلڈ ورک، فیڈ بیک اور ذاتی بلیو پرنٹ — جو سیکھا، اسی ہفتے اپنی ٹیم اور اپنے ماحول میں آزمایا۔</p></div></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">USWA Framework</span><h2>اسوہ کے چار ستون</h2><p>کسی ستون کو چنیں — نیچے شیڈول میں اس کے ہفتے خود نمایاں ہو جائیں گے۔</p></div>
     <div class="pd-cards4"><button type="button" class="pd-card pd-pillar rv" data-pillar="u" data-name="فہم" data-weeks="ہفتہ 1 و 3" aria-pressed="false"><div class="pd-knum" dir="ltr">01 · U</div><h3>فہم <span class="pd-lat" dir="ltr">Understanding</span></h3><p>لوگوں، حالات اور لمحوں کو فیصلے سے پہلے پڑھنا۔</p><div class="pd-wk">ہفتہ 1 و 3</div></button><button type="button" class="pd-card pd-pillar rv" data-pillar="s" data-name="اخلاص" data-weeks="ہفتہ 2" aria-pressed="false"><div class="pd-knum" dir="ltr">02 · S</div><h3>اخلاص <span class="pd-lat" dir="ltr">Sincerity</span></h3><p>نیت کی صفائی اور اندر کا احتساب — قیادت یہیں سے شروع ہوتی ہے۔</p><div class="pd-wk">ہفتہ 2</div></button><button type="button" class="pd-card pd-pillar rv" data-pillar="w" data-name="حکمت" data-weeks="ہفتہ 4 تا 7" aria-pressed="false"><div class="pd-knum" dir="ltr">03 · W</div><h3>حکمت <span class="pd-lat" dir="ltr">Wisdom</span></h3><p>مشورہ، مشکل فیصلے، ٹیم سازی اور وقت کی پہچان۔</p><div class="pd-wk">ہفتہ 4 تا 7</div></button><button type="button" class="pd-card pd-pillar rv" data-pillar="a" data-name="احتساب" data-weeks="ہفتہ 8" aria-pressed="false"><div class="pd-knum" dir="ltr">04 · A</div><h3>احتساب <span class="pd-lat" dir="ltr">Accountability</span></h3><p>محاسبہ، فیڈ بیک کو سننا اور اس پر عمل — اختتامی پڑاؤ۔</p><div class="pd-wk">ہفتہ 8</div></button></div>
     <p class="pd-pillar-note" id="pdPillarNote" data-tmpl="منتخب ستون: {name} — شیڈول میں اس کے {weeks} نمایاں ہیں۔ دوبارہ کلک کرنے سے انتخاب ختم ہو جائے گا۔">ابھی کوئی ستون منتخب نہیں — چاروں ستون مل کر آٹھ ہفتوں کا پورا نقشہ بناتے ہیں۔</p>
   </div></section>
-  <section class="pd-sec" id="pd-schedule"><div class="wrap">
+  <section class="pd-sec sec-dark sec-sea" id="pd-schedule"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">The 8 Weeks</span><h2>آٹھ ہفتے، قدم بہ قدم</h2><p>ہر ہفتہ ایک قدم — بنیاد سے احتساب تک۔</p></div>
     <div class="pd-sched-card rv"><div class="pd-sched-row" data-pillar="u"><span class="pd-wk-num" dir="ltr">1</span><span class="pd-wk-title">بنیاد — قیادت کا نبوی نمونہ (قرآن 33:21)</span><span class="pd-tag">فہم</span></div><div class="pd-sched-row" data-pillar="s"><span class="pd-wk-num" dir="ltr">2</span><span class="pd-wk-title">اخلاص — نیت، دیانت اور اندر کا احتساب</span><span class="pd-tag">اخلاص</span></div><div class="pd-sched-row" data-pillar="u"><span class="pd-wk-num" dir="ltr">3</span><span class="pd-wk-title">فہم — دلوں، حالات اور لمحوں کو پڑھنا</span><span class="pd-tag">فہم</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">4</span><span class="pd-wk-title">حکمت 1 — مشورہ (شوریٰ) بطور فیصلہ سازی نظام</span><span class="pd-tag">حکمت</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">5</span><span class="pd-wk-title">حکمت 2 — سیرت کی روشنی میں تنازع، تفویض اور مشکل فیصلے</span><span class="pd-tag">حکمت</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">6</span><span class="pd-wk-title">حکمت 3 — ایسی ٹیمیں جو رہنما کے بعد بھی قائم رہیں</span><span class="pd-tag">حکمت</span></div><div class="pd-sched-row" data-pillar="w"><span class="pd-wk-num" dir="ltr">7</span><span class="pd-wk-title">حکمت 4 — جرأت، صبر اور وقت کی پہچان</span><span class="pd-tag">حکمت</span></div><div class="pd-sched-row" data-pillar="a"><span class="pd-wk-num" dir="ltr">8</span><span class="pd-wk-title">احتساب — محاسبہ، 360 فیڈ بیک اور ذاتی بلیو پرنٹ</span><span class="pd-tag">احتساب</span></div><a class="pd-sched-strip" href="https://wa.me/923309222029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%21%20%D9%85%D8%AC%DA%BE%DB%92%20%D9%86%D8%A8%D9%88%DB%8C%20%D9%82%DB%8C%D8%A7%D8%AF%D8%AA%20%DA%A9%DB%8C%20%D8%AA%D8%B1%D8%A8%DB%8C%D8%AA%20%DA%A9%DB%92%20%D9%BE%D8%B1%D9%88%DA%AF%D8%B1%D8%A7%D9%85%20%28PLDP%29%20%DA%A9%DB%8C%20%D8%AA%D9%81%D8%B5%DB%8C%D9%84%D8%A7%D8%AA%20%DA%86%D8%A7%DB%81%D8%A6%DB%8C%DA%BA%DB%94" target="_blank" rel="noopener">اگلے کوہورٹ میں نشست کے لیے رابطہ کریں ←</a></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Measured Growth</span><h2>ترقی جو ناپی جا سکے</h2><p>PLDP میں ترقی کا اندازہ احساس پر نہیں، آئینے اور فیڈ بیک پر ہوتا ہے۔</p></div>
     <div class="pd-band rv"><div class="pd-band-item"><h3><a href="assessments.html">اسوہ قیادت آئینہ</a></h3><p>آغاز و اختتام پر — 20 رویے، چار ستون۔ پہلے دن کا نقشہ اور آخری دن کا نقشہ سامنے رکھ کر فرق خود دیکھیں۔</p></div><div class="pd-band-item"><h3>360° فیڈ بیک کا مکمل دور</h3><p>آپ کے گرد موجود لوگوں کی نظر سے آپ کی قیادت — پھر اس فیڈ بیک پر عمل کا منصوبہ۔</p></div><div class="pd-band-item"><h3>کیپ اسٹون: میرا نبوی قیادت بلیو پرنٹ</h3><p>اختتام پر ہر شریک اپنا ذاتی بلیو پرنٹ پیش کرتا ہے — سیکھا ہوا علم، اپنے میدان کے لیے نقشے میں بدلا ہوا۔</p></div></div>
     <p class="pd-band-link rv"><a href="assessments.html">آئینہ ابھی آزمائیں — اسیسمنٹ سینٹر</a></p>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-dark"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Outcomes</span><h2>اختتام پر آپ کے پاس کیا ہوگا</h2></div>
     <div class="pd-outcomes"><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>اپنی قیادت کو USWA نمونے — فہم، اخلاص، حکمت، احتساب — پر قائم کریں</p></div><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>اپنی ٹیم میں شوریٰ پر مبنی فیصلہ سازی چلائیں</p></div><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>360 فیڈ بیک کا مکمل دور مکمل کر کے اس پر عمل کریں</p></div><div class="pd-outcome rv"><span class="pd-tick">✓</span><p>اپنا نبوی قیادت بلیو پرنٹ کیپ اسٹون کے طور پر پیش کریں</p></div></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Fees</span><h2>فیس</h2><p>دونوں صورتوں میں پروگرام ایک ہی ہے — فرق صرف بکنگ کے وقت کا ہے۔</p></div>
     <div class="pd-fees">
       <div class="pd-fee-card pd-fee-early rv"><span class="pd-fee-tag">بہترین انتخاب</span><div class="pd-fee-name">ارلی برڈ</div><div class="pd-fee-price" dir="ltr"><small>PKR</small> 36,000</div><ul><li>8 لائیو سیشنز (ہفتہ وار 2 گھنٹے)</li><li>ہفتہ وار فیلڈ ورک</li><li>مکمل ورک بک</li><li>اسوہ آئینہ + 360 فیڈ بیک (آغاز و اختتام)</li><li>کیپ اسٹون بلیو پرنٹ</li></ul><a class="btn pd-btn-sea" href="https://wa.me/923309222029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%21%20%D9%85%D8%AC%DA%BE%DB%92%20%D9%86%D8%A8%D9%88%DB%8C%20%D9%82%DB%8C%D8%A7%D8%AF%D8%AA%20%DA%A9%DB%8C%20%D8%AA%D8%B1%D8%A8%DB%8C%D8%AA%20%DA%A9%DB%92%20%D9%BE%D8%B1%D9%88%DA%AF%D8%B1%D8%A7%D9%85%20%28PLDP%29%20%DA%A9%DB%8C%20%D8%AA%D9%81%D8%B5%DB%8C%D9%84%D8%A7%D8%AA%20%DA%86%D8%A7%DB%81%D8%A6%DB%8C%DA%BA%DB%94" target="_blank" rel="noopener">ارلی برڈ پر رابطہ کریں — WhatsApp</a></div>
@@ -1432,7 +1481,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
     </div>
     <p class="pd-fee-note rv">ارلی برڈ فیس 36,000 روپے — موجودہ دستیابی اور آخری تاریخ WhatsApp پر پوچھ لیں۔</p>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-dark sec-sea"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">Who It Is For</span><h2>یہ پروگرام کس کے لیے ہے</h2></div>
     <div class="pd-who-grid">
       <div class="pd-card rv"><h3>کس کے لیے ہے</h3><p>پروفیشنلز، بانیان اور کمیونٹی رہنما — جو دوسروں کی ذمہ داری اٹھاتے ہیں، اور چاہتے ہیں کہ ان کی قیادت اسوہ کی روشنی میں ڈھلے۔</p></div>
@@ -1440,7 +1489,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
     </div>
     <div class="pd-trainer rv"><span class="pd-avatar" dir="ltr">IA</span><p>ٹرینر: عمران اسلم — Life Coach &amp; Trainer، بانی AIDE</p></div>
   </div></section>
-  <section class="pd-sec"><div class="wrap">
+  <section class="pd-sec sec-light"><div class="wrap">
     <div class="pd-sec-head rv"><span class="eyebrow" dir="ltr">FAQ</span><h2>عام سوالات</h2></div>
     <div class="pd-faq"><div class="faq-item"><button class="faq-q" aria-expanded="false">پروگرام کی زبان کیا ہے؟<span class="arr">+</span></button><div class="faq-a"><div>مکمل اردو؛ اصطلاحات انگریزی بریکٹ کے ساتھ جہاں ضرورت ہو۔</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">ہفتہ وار کتنا وقت درکار ہے؟<span class="arr">+</span></button><div class="faq-a"><div>2 گھنٹے لائیو سیشن + تقریباً 30 تا 60 منٹ فیلڈ ورک۔</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">کیا یہ صرف لیکچر ہے؟<span class="arr">+</span></button><div class="faq-a"><div>نہیں؛ ہر ہفتے فیلڈ ورک، فیڈ بیک اور مشق لازم ہے — سیشن کا بڑا حصہ شرکت پر مبنی ہے۔</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">سرٹیفکیٹ ملتا ہے؟<span class="arr">+</span></button><div class="faq-a"><div>جی؛ حاضری، ورک شیٹس اور کیپ اسٹون کی تکمیل پر۔</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">ارلی برڈ کیسے ملے گا؟<span class="arr">+</span></button><div class="faq-a"><div>ارلی برڈ فیس PKR 36,000 ہے؛ دستیابی اور آخری تاریخ WhatsApp پر تصدیق کریں۔</div></div></div></div>
   </div></section>
@@ -1455,7 +1504,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 </div>
 </main>
 
-<section style="padding-top:8px"><div class="wrap"><div class="closing rv" style="margin-top:44px">
+<section style="padding-top:8px" class="sec-dark"><div class="wrap"><div class="closing rv" style="margin-top:44px">
     <div class="closing-in"><h2>گفتگو سے آغاز کریں۔</h2><p>وٹس ایپ پر پندرہ مفت منٹ۔ جو دل میں ہے کہیں — ہم مل کر ایماندارانہ اگلا قدم تلاش کریں گے، چاہے وہ قدم ہم نہ ہوں۔</p><div class="cta-row"><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">وٹس ایپ پر آغاز کریں ↗</a><span class="cta-note">blugul1@gmail.com · بھمبر، آزاد کشمیر</span></div></div>
   </div>
 </div></section>

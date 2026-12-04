@@ -952,6 +952,36 @@ html[data-theme="night"] .uswa div{background:rgba(14,34,73,.45)}
     .td-workbook{padding:84px 0}
   }
 
+  /* ===== Alternating sections: pearl glass / navy / sea (lab experiment, 4 Dec 2026) =====
+     Video hero (header) stays navy/sea. Sections tagged by tag_sections():
+     light pearl glass, navy dark, sea dark, light... Day-theme var values
+     are flipped inside light sections so every var-driven surface follows. */
+  .sec-dark{position:relative;z-index:1;background:linear-gradient(180deg,rgba(10,26,59,.42),rgba(10,26,59,.10) 55%,rgba(10,26,59,0) 100%)!important}
+  .sec-dark.sec-sea{background:radial-gradient(58vw 34vw at 88% -8%,rgba(61,171,148,.17),transparent 60%),radial-gradient(42vw 30vw at 4% 108%,rgba(38,84,168,.20),transparent 60%),linear-gradient(180deg,rgba(7,30,42,.45),rgba(7,30,42,.10) 55%,rgba(7,30,42,0) 100%)!important}
+  .sec-light{position:relative;z-index:1;overflow:hidden;--bg:#F4F8FA;--bg-soft:#E7EEF2;--surface:rgba(255,255,255,.60);--surface-line:rgba(10,26,59,.12);--text:#1C2739;--text-dim:#46536A;--head:#0A1A3B;--card-shadow:0 24px 50px rgba(10,26,59,.14);color:var(--text);background:linear-gradient(180deg,#FDFEFF 0%,#F3F8FA 52%,#EDF3F6 100%)!important}
+  .sec-light::before{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:46vw;height:46vw;background:radial-gradient(circle,rgba(61,171,148,.30),transparent 65%);top:-18vw;inset-inline-end:-12vw;animation:secDriftA 26s ease-in-out infinite alternate}
+  .sec-light::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;width:38vw;height:38vw;background:radial-gradient(circle,rgba(38,84,168,.24),transparent 65%);bottom:-18vw;inset-inline-start:-10vw;animation:secDriftB 32s ease-in-out infinite alternate}
+  @keyframes secDriftA{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,5vh) scale(1.14)}}
+  @keyframes secDriftB{from{transform:translate(0,0) scale(1.05)}to{transform:translate(5vw,-4vh) scale(.94)}}
+  .sec-light .wrap{position:relative;z-index:2}
+  .sec-light .td-cohort,.sec-light .coach-row,.sec-light .book-panel,.sec-light .init,.sec-light .quiz-card,.sec-light .gcard,.sec-light .nc-strip{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.44) 55%,rgba(255,255,255,.32));-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 44px rgba(10,26,59,.13),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(18,38,61,.05)}
+  @keyframes secFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+  .sec-light .td-cohort,.sec-light .coach-row,.sec-light .init,.sec-light .quiz-card,.sec-light .gcard,.sec-light .td-door{animation:secFloat 7.5s ease-in-out infinite}
+  .sec-light :is(.td-cohort,.coach-row,.init,.quiz-card,.gcard,.td-door):nth-child(3n+2){animation-delay:-2.6s}
+  .sec-light :is(.td-cohort,.coach-row,.init,.quiz-card,.gcard,.td-door):nth-child(3n){animation-delay:-5.1s}
+  .sec-light .td-door{box-shadow:0 28px 56px rgba(10,26,59,.22)}
+  .sec-light .eyebrow{color:#1F7A66}
+  .sec-light .btn-line{border-color:rgba(18,38,61,.28);color:var(--text)}
+  .sec-light .lead-form input{background:rgba(255,255,255,.75);border-color:rgba(18,38,61,.20);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+  .sec-light .lead-form input::placeholder{color:rgba(18,38,61,.45);opacity:1}
+  .sec-light .nc-date{background:linear-gradient(160deg,#123A6E,#0A1A3B);color:#EDF3FB}
+  @media (prefers-reduced-motion:reduce){.sec-light::before,.sec-light::after{animation:none}.sec-light .td-cohort,.sec-light .coach-row,.sec-light .init,.sec-light .quiz-card,.sec-light .gcard,.sec-light .td-door{animation:none}}
+  @media (prefers-reduced-transparency:reduce){.sec-light .td-cohort,.sec-light .coach-row,.sec-light .book-panel,.sec-light .init,.sec-light .quiz-card,.sec-light .gcard,.sec-light .nc-strip{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sec-light .td-cohort,.sec-light .coach-row,.sec-light .book-panel,.sec-light .init,.sec-light .quiz-card,.sec-light .gcard,.sec-light .nc-strip{background:rgba(255,255,255,.94)}}
+  /* night-theme ID rules for #programmes/#start outrank class rules: answer at ID level */
+  html[data-theme="night"] #start.sec-light{background:linear-gradient(180deg,#FDFEFF 0%,#F3F8FA 52%,#EDF3F6 100%)!important}
+  html[data-theme="night"] #programmes.sec-dark{background:radial-gradient(58vw 34vw at 88% -8%,rgba(61,171,148,.17),transparent 60%),radial-gradient(42vw 30vw at 4% 108%,rgba(38,84,168,.20),transparent 60%),linear-gradient(180deg,rgba(7,30,42,.45),rgba(7,30,42,.10) 55%,rgba(7,30,42,0) 100%)!important}
+
 /* INTEREST (owner 2026-11-23) — "I'm interested" programme waitlist modal. Prefix int- (zero collisions, verified 2026-11-23). */
 .int-overlay{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,10,24,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .int-overlay.int-open{display:flex}
@@ -1054,7 +1084,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 
 <div class="wrap"><div class="steps3"><div class="step rv"><b><i>1</i>Book a Free Call</b><p>Fifteen minutes on WhatsApp. Say briefly what you want to work on.</p></div><div class="step rv"><b><i>2</i>Choose Your Programme</b><p>Together we match you with the right programme or the right practitioner.</p></div><div class="step rv"><b><i>3</i>Begin</b><p>A clear agreement in writing first — then the work starts.</p></div></div></div>
 
-<section class="td-doors" id="doors">
+<section class="td-doors sec-light" id="doors">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Three doors</span>
@@ -1065,7 +1095,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section class="guide" id="guide">
+<section class="guide sec-dark" id="guide">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Find your path</span>
@@ -1078,7 +1108,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section id="about">
+<section id="about" class="sec-light">
   <div class="wrap about-grid">
     <div class="about-photo rv"><img src="imran-warm.webp" alt="Imran Aslam"></div>
     <div class="about-copy rv">
@@ -1092,7 +1122,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 
 <span class="cut flip" aria-hidden="true" style="background:var(--bg-soft)"></span>
 
-<section id="programmes" style="background:var(--bg-soft);padding-top:64px">
+<section id="programmes" style="background:var(--bg-soft);padding-top:64px" class="sec-dark sec-sea">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Programmes</span>
@@ -1115,7 +1145,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section class="td-cohorts" id="cohorts">
+<section class="td-cohorts sec-light" id="cohorts">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Upcoming cohorts</span>
@@ -1127,7 +1157,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section id="team">
+<section id="team" class="sec-dark">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">The Team</span>
@@ -1144,7 +1174,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section id="coaching">
+<section id="coaching" class="sec-light">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Coaching and Personal Sessions</span>
@@ -1171,7 +1201,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 
 <span class="cut" aria-hidden="true" style="background:var(--bg-soft)"></span>
 
-<section class="td-workbook">
+<section class="td-workbook sec-dark sec-sea">
   <img class="bg" loading="lazy" decoding="async" src="gen-men-workshop.webp" alt="">
   <span class="scrim" aria-hidden="true"></span>
   <div class="inner">
@@ -1183,7 +1213,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section id="start" style="background:var(--bg-soft);padding-top:64px">
+<section id="start" style="padding-top:64px" class="sec-light">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">A taste of the assessments</span>
@@ -1211,7 +1241,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section id="writing">
+<section id="writing" class="sec-dark">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Mani Writes · <span lang="ur">مانی رائٹس</span></span>
@@ -1228,7 +1258,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section id="books">
+<section id="books" class="sec-light">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">The Books</span>
@@ -1239,7 +1269,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
   </div>
 </section>
 
-<section class="td-reasons" id="reasons">
+<section class="td-reasons sec-dark sec-sea" id="reasons">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Why work with us</span>
