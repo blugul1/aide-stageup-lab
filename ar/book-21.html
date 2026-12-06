@@ -1342,6 +1342,37 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 .sec-light .closing{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
 .sec-light .closing h2{color:#fff}
 
+/* Bookshelf rows (AxisBooks check, 6 Dec 2026) */
+.bk-shelf{margin-top:30px}
+.bk-shelf-head{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.bk-shelf-titles{flex:1 1 260px}
+.bk-shelf-titles h3{font-size:22px;margin-top:4px}
+body.loc-ur .bk-shelf-titles h3{line-height:1.9}
+.bk-shelf-bundle{background:var(--glass);border:1px solid var(--glass-brd);border-radius:12px;padding:10px 14px;font-size:13.5px}
+.bk-shelf-bundle .bk-bundle-price{margin:0;font-size:15px}
+.bk-shelf-bundle .bk-perbook{margin-top:2px}
+.bk-shelf-bundle-links{margin-top:6px;font-size:13px}
+.bk-shelf-bundle-links a{color:var(--sea-hi)}
+.bk-shelf-nav{display:flex;gap:8px}
+.bk-shelf-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.bk-shelf-btn:hover{border-color:var(--sea)}
+.bk-shelf-row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.bk-shelf-card{flex:0 0 148px;scroll-snap-align:start;background:var(--glass);border:1px solid var(--glass-brd);border-radius:12px;padding:10px}
+.bk-shelf-cover{display:block;border-radius:8px;overflow:hidden}
+.bk-shelf-cover img{display:block;width:100%;height:auto;aspect-ratio:480/681;object-fit:cover}
+.bk-shelf-title{font-size:14px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+body.loc-ur .bk-shelf-title{line-height:1.9}
+.bk-shelf-title a{color:inherit;text-decoration:none}
+.bk-shelf-title a:hover{color:var(--sea)}
+.bk-shelf-price{margin-top:4px;font-size:13px}
+.bk-shelf-price b{color:var(--sea-hi);font-size:15px}
+.bk-shelf-price s{color:var(--muted);font-size:12px;margin-inline-start:4px}
+.bk-shelf-price span{color:var(--muted);font-size:11px;display:block}
+.bk-shelf-links{margin-top:4px;font-size:12.5px}
+.bk-shelf-links a{color:var(--sea-hi)}
+.bk-bundle-headline{color:var(--bronze);font-size:13.5px;font-weight:700;margin-top:2px}
+@media(max-width:640px){.bk-shelf-card{flex-basis:128px}.bk-shelf-bundle{flex:1 1 100%}}
+
 </style>
 </head>
 <body class="loc-ar">

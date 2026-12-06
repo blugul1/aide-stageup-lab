@@ -1342,6 +1342,37 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 .sec-light .closing{--ink:#EDF3FB;--muted:#A9BEDD;color:#EDF3FB}
 .sec-light .closing h2{color:#fff}
 
+/* Bookshelf rows (AxisBooks check, 6 Dec 2026) */
+.bk-shelf{margin-top:30px}
+.bk-shelf-head{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.bk-shelf-titles{flex:1 1 260px}
+.bk-shelf-titles h3{font-size:22px;margin-top:4px}
+body.loc-ur .bk-shelf-titles h3{line-height:1.9}
+.bk-shelf-bundle{background:var(--glass);border:1px solid var(--glass-brd);border-radius:12px;padding:10px 14px;font-size:13.5px}
+.bk-shelf-bundle .bk-bundle-price{margin:0;font-size:15px}
+.bk-shelf-bundle .bk-perbook{margin-top:2px}
+.bk-shelf-bundle-links{margin-top:6px;font-size:13px}
+.bk-shelf-bundle-links a{color:var(--sea-hi)}
+.bk-shelf-nav{display:flex;gap:8px}
+.bk-shelf-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.bk-shelf-btn:hover{border-color:var(--sea)}
+.bk-shelf-row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.bk-shelf-card{flex:0 0 148px;scroll-snap-align:start;background:var(--glass);border:1px solid var(--glass-brd);border-radius:12px;padding:10px}
+.bk-shelf-cover{display:block;border-radius:8px;overflow:hidden}
+.bk-shelf-cover img{display:block;width:100%;height:auto;aspect-ratio:480/681;object-fit:cover}
+.bk-shelf-title{font-size:14px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+body.loc-ur .bk-shelf-title{line-height:1.9}
+.bk-shelf-title a{color:inherit;text-decoration:none}
+.bk-shelf-title a:hover{color:var(--sea)}
+.bk-shelf-price{margin-top:4px;font-size:13px}
+.bk-shelf-price b{color:var(--sea-hi);font-size:15px}
+.bk-shelf-price s{color:var(--muted);font-size:12px;margin-inline-start:4px}
+.bk-shelf-price span{color:var(--muted);font-size:11px;display:block}
+.bk-shelf-links{margin-top:4px;font-size:12.5px}
+.bk-shelf-links a{color:var(--sea-hi)}
+.bk-bundle-headline{color:var(--bronze);font-size:13.5px;font-weight:700;margin-top:2px}
+@media(max-width:640px){.bk-shelf-card{flex-basis:128px}.bk-shelf-bundle{flex:1 1 100%}}
+
 </style>
 </head>
 <body class="loc-ur">
@@ -1406,15 +1437,370 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 <section style="padding-top:6px" class="sec-dark"><div class="wrap">
   <div class="bk-open rv" data-open-only><b>افتتاحی رعایت — 14 نومبر تا 31 دسمبر 2026:</b> ہر کتاب اور ہر مجموعے پر 20% رعایت۔ مجموعوں پر یہ رعایت مستقل 40% رعایت کے اوپر ہے۔ 1 جنوری 2027 سے معمول کی قیمتیں لاگو ہوں گی۔</div>
   <nav class="bk-jump rv" aria-label="کیٹلاگ کے حصے">
-    <a href="#bundles">مجموعے</a><a href="#gift">تحفہ</a><a href="#cat-shadi">شادی</a><a href="#cat-ghar">گھر و رشتے</a><a href="#cat-walidain">والدین</a><a href="#cat-dil">دل و ذہن</a><a href="#cat-community">کمیونٹی</a><a href="#cat-qiyadat">قیادت</a><a href="#faq">سوالات</a>
+    <a href="#shelves">شیلفیں</a><a href="#bundles">مجموعے</a><a href="#gift">تحفہ</a><a href="#cat-shadi">شادی</a><a href="#cat-ghar">گھر و رشتے</a><a href="#cat-walidain">والدین</a><a href="#cat-dil">دل و ذہن</a><a href="#cat-community">کمیونٹی</a><a href="#cat-qiyadat">قیادت</a><a href="#faq">سوالات</a>
   </nav>
 </div></section>
-<section id="bundles" style="padding-top:34px" class="sec-light"><div class="wrap">
+<section id="shelves" style="padding-top:34px" class="sec-light"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">شیلفیں</span><h2 style="font-size:30px">اپنی ضرورت کی شیلف چنیں</h2>
+  <p class="bk-sec-lead">چھ شیلفیں، ہر شیلف ایک ضرورت کے لیے۔ سرورق پر کلک کریں تو کتاب کا صفحہ کھلے گا؛ ہر کتاب کے ابتدائی صفحات مطالعے کے لیے کھلے ہیں، اور ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل ہیں۔</p></div>
+  <div class="bk-shelf rv" id="shelf-shadi">
+    <div class="bk-shelf-head">
+      <div class="bk-shelf-titles"><span class="eyebrow">شادی سے پہلے اور بعد</span>
+      <h3>شادی مجموعہ — 7 کتابیں</h3></div>
+      <div class="bk-shelf-bundle js-bundle" data-indiv="7130" data-regular="4270" data-opening="3416" data-count="7">
+        <p class="bk-bundle-price"><b>3,416 روپے</b> <span>افتتاحی قیمت — 31 دسمبر 2026 تک</span></p>
+        <p class="bk-perbook">تقریباً <b>488 روپے</b> فی کتاب</p>
+        <p class="bk-shelf-bundle-links"><a href="bundle-shadi.html">مجموعہ دیکھیں</a> · <a href="#cat-shadi">تمام کتابیں نیچے</a></p>
+      </div>
+      <div class="bk-shelf-nav"><button class="bk-shelf-btn" type="button" data-shelf-prev aria-label="پچھلی کتابیں">‹</button><button class="bk-shelf-btn" type="button" data-shelf-next aria-label="اگلی کتابیں">›</button></div>
+    </div>
+    <div class="bk-shelf-row" tabindex="0" aria-label="شادی مجموعہ کی کتابیں"><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-1.html" aria-label="شادی سے پہلے 7 ضروری باتیں کا صفحہ دیکھیں"><img src="../covers/b1.webp" alt="شادی سے پہلے 7 ضروری باتیں کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-1.html">شادی سے پہلے 7 ضروری باتیں</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b1.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-2.html" aria-label="پہلا سال کا صفحہ دیکھیں"><img src="../covers/b2.webp" alt="پہلا سال کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-2.html">پہلا سال</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="890" data-opening="712"><b>712 روپے</b> <s>890 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b2.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-3.html" aria-label="7 Conversations Before Nikah کا صفحہ دیکھیں"><img src="../covers/b3.webp" alt="7 Conversations Before Nikah کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-3.html">7 Conversations Before Nikah</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1290" data-opening="1032"><b>1,032 روپے</b> <s>1,290 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b3.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-12.html" aria-label="رشتہ کی تلاش کا صفحہ دیکھیں"><img src="../covers/b12.webp" alt="رشتہ کی تلاش کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-12.html">رشتہ کی تلاش</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b12.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-14.html" aria-label="تاخیرِ شادی کا صفحہ دیکھیں"><img src="../covers/b14.webp" alt="تاخیرِ شادی کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-14.html">تاخیرِ شادی</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b14.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-15.html" aria-label="علیحدگی کے بعد کا سفر کا صفحہ دیکھیں"><img src="../covers/b15.webp" alt="علیحدگی کے بعد کا سفر کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-15.html">علیحدگی کے بعد کا سفر</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b15.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-50.html" aria-label="شادی کی آسان راہ کا صفحہ دیکھیں"><img src="../covers/b50.webp" alt="شادی کی آسان راہ کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-50.html">شادی کی آسان راہ</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b50.html">نمونہ پڑھیں</a></p>
+  </article></div>
+  </div><div class="bk-shelf rv" id="shelf-ghar">
+    <div class="bk-shelf-head">
+      <div class="bk-shelf-titles"><span class="eyebrow">گھر کے رشتوں کے لیے</span>
+      <h3>گھر، رشتے اور کردار — 15 کتابیں</h3></div>
+      <div class="bk-shelf-bundle js-bundle" data-indiv="15850" data-regular="9510" data-opening="7608" data-count="15">
+        <p class="bk-bundle-price"><b>7,608 روپے</b> <span>افتتاحی قیمت — 31 دسمبر 2026 تک</span></p>
+        <p class="bk-perbook">تقریباً <b>507 روپے</b> فی کتاب</p>
+        <p class="bk-shelf-bundle-links"><a href="bundle-ghar.html">مجموعہ دیکھیں</a> · <a href="#cat-ghar">تمام کتابیں نیچے</a></p>
+      </div>
+      <div class="bk-shelf-nav"><button class="bk-shelf-btn" type="button" data-shelf-prev aria-label="پچھلی کتابیں">‹</button><button class="bk-shelf-btn" type="button" data-shelf-next aria-label="اگلی کتابیں">›</button></div>
+    </div>
+    <div class="bk-shelf-row" tabindex="0" aria-label="گھر، رشتے اور کردار کی کتابیں"><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-5.html" aria-label="لڑائی کی جڑیں کا صفحہ دیکھیں"><img src="../covers/b5.webp" alt="لڑائی کی جڑیں کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-5.html">لڑائی کی جڑیں</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1990" data-opening="1592"><b>1,592 روپے</b> <s>1,990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b5.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-6.html" aria-label="حِلم کا صفحہ دیکھیں"><img src="../covers/b6.webp" alt="حِلم کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-6.html">حِلم</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b6.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-7.html" aria-label="گھر کا رہنما کا صفحہ دیکھیں"><img src="../covers/b7.webp" alt="گھر کا رہنما کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-7.html">گھر کا رہنما</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b7.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-9.html" aria-label="گھر کا مالی سکون کا صفحہ دیکھیں"><img src="../covers/b9.webp" alt="گھر کا مالی سکون کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-9.html">گھر کا مالی سکون</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b9.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-10.html" aria-label="باپ ہونا کافی نہیں کا صفحہ دیکھیں"><img src="../covers/b10.webp" alt="باپ ہونا کافی نہیں کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-10.html">باپ ہونا کافی نہیں</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b10.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-11.html" aria-label="ایک گھر، دو نسلیں کا صفحہ دیکھیں"><img src="../covers/b11.webp" alt="ایک گھر، دو نسلیں کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-11.html">ایک گھر، دو نسلیں</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b11.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-13.html" aria-label="سسرال کے رشتے کا صفحہ دیکھیں"><img src="../covers/b13.webp" alt="سسرال کے رشتے کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-13.html">سسرال کے رشتے</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b13.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-22.html" aria-label="خاتونِ خانہ کی تدبیر کا صفحہ دیکھیں"><img src="../covers/b22.webp" alt="خاتونِ خانہ کی تدبیر کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-22.html">خاتونِ خانہ کی تدبیر</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b22.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-26.html" aria-label="گھر میں بات چیت کے آداب کا صفحہ دیکھیں"><img src="../covers/b26.webp" alt="گھر میں بات چیت کے آداب کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-26.html">گھر میں بات چیت کے آداب</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b26.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-27.html" aria-label="شکرگزاری اور مودت کا صفحہ دیکھیں"><img src="../covers/b27.webp" alt="شکرگزاری اور مودت کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-27.html">شکرگزاری اور مودت</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b27.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-28.html" aria-label="معذرت اور درگزر کا صفحہ دیکھیں"><img src="../covers/b28.webp" alt="معذرت اور درگزر کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-28.html">معذرت اور درگزر</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b28.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-29.html" aria-label="حسد اور موازنہ کا صفحہ دیکھیں"><img src="../covers/b29.webp" alt="حسد اور موازنہ کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-29.html">حسد اور موازنہ</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b29.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-31.html" aria-label="اصلاحِ ذاتِ البین کا صفحہ دیکھیں"><img src="../covers/b31.webp" alt="اصلاحِ ذاتِ البین کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-31.html">اصلاحِ ذاتِ البین</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b31.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-42.html" aria-label="رشتہ داروں کے حقوق کا صفحہ دیکھیں"><img src="../covers/b42.webp" alt="رشتہ داروں کے حقوق کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-42.html">رشتہ داروں کے حقوق</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b42.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-46.html" aria-label="خاندانی میراث کا صفحہ دیکھیں"><img src="../covers/b46.webp" alt="خاندانی میراث کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-46.html">خاندانی میراث</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b46.html">نمونہ پڑھیں</a></p>
+  </article></div>
+  </div><div class="bk-shelf rv" id="shelf-walidain">
+    <div class="bk-shelf-head">
+      <div class="bk-shelf-titles"><span class="eyebrow">نئے والدین کے لیے</span>
+      <h3>والدین مجموعہ — 9 کتابیں</h3></div>
+      <div class="bk-shelf-bundle js-bundle" data-indiv="9110" data-regular="5460" data-opening="4368" data-count="9">
+        <p class="bk-bundle-price"><b>4,368 روپے</b> <span>افتتاحی قیمت — 31 دسمبر 2026 تک</span></p>
+        <p class="bk-perbook">تقریباً <b>485 روپے</b> فی کتاب</p>
+        <p class="bk-shelf-bundle-links"><a href="bundle-walidain.html">مجموعہ دیکھیں</a> · <a href="#cat-walidain">تمام کتابیں نیچے</a></p>
+      </div>
+      <div class="bk-shelf-nav"><button class="bk-shelf-btn" type="button" data-shelf-prev aria-label="پچھلی کتابیں">‹</button><button class="bk-shelf-btn" type="button" data-shelf-next aria-label="اگلی کتابیں">›</button></div>
+    </div>
+    <div class="bk-shelf-row" tabindex="0" aria-label="والدین مجموعہ کی کتابیں"><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-4.html" aria-label="بچے کا غصہ، والدین کا راستہ کا صفحہ دیکھیں"><img src="../covers/b4.webp" alt="بچے کا غصہ، والدین کا راستہ کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-4.html">بچے کا غصہ، والدین کا راستہ</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1190" data-opening="952"><b>952 روپے</b> <s>1,190 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b4.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-16.html" aria-label="پہلے پانچ سال کا صفحہ دیکھیں"><img src="../covers/b16.webp" alt="پہلے پانچ سال کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-16.html">پہلے پانچ سال</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b16.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-17.html" aria-label="سکول کا دور کا صفحہ دیکھیں"><img src="../covers/b17.webp" alt="سکول کا دور کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-17.html">سکول کا دور</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b17.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-18.html" aria-label="نوعمری کا طوفان کا صفحہ دیکھیں"><img src="../covers/b18.webp" alt="نوعمری کا طوفان کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-18.html">نوعمری کا طوفان</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b18.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-19.html" aria-label="بیٹی کی تربیت کا صفحہ دیکھیں"><img src="../covers/b19.webp" alt="بیٹی کی تربیت کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-19.html">بیٹی کی تربیت</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b19.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-20.html" aria-label="بیٹے کی تربیت کا صفحہ دیکھیں"><img src="../covers/b20.webp" alt="بیٹے کی تربیت کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-20.html">بیٹے کی تربیت</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b20.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-21.html" aria-label="اکلوتا بچہ کا صفحہ دیکھیں"><img src="../covers/b21.webp" alt="اکلوتا بچہ کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-21.html">اکلوتا بچہ</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b21.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-44.html" aria-label="خصوصی ضروریات کے بچے کا صفحہ دیکھیں"><img src="../covers/b44.webp" alt="خصوصی ضروریات کے بچے کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-44.html">خصوصی ضروریات کے بچے</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b44.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-49.html" aria-label="دادا دادی اور پوتے پوتیاں کا صفحہ دیکھیں"><img src="../covers/b49.webp" alt="دادا دادی اور پوتے پوتیاں کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-49.html">دادا دادی اور پوتے پوتیاں</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b49.html">نمونہ پڑھیں</a></p>
+  </article></div>
+  </div><div class="bk-shelf rv" id="shelf-dil">
+    <div class="bk-shelf-head">
+      <div class="bk-shelf-titles"><span class="eyebrow">دل اور ذہن کی صحت</span>
+      <h3>دل، ذہن اور زمانہ — 12 کتابیں</h3></div>
+      <div class="bk-shelf-bundle js-bundle" data-indiv="11880" data-regular="7120" data-opening="5696" data-count="12">
+        <p class="bk-bundle-price"><b>5,696 روپے</b> <span>افتتاحی قیمت — 31 دسمبر 2026 تک</span></p>
+        <p class="bk-perbook">تقریباً <b>475 روپے</b> فی کتاب</p>
+        <p class="bk-shelf-bundle-links"><a href="bundle-dil.html">مجموعہ دیکھیں</a> · <a href="#cat-dil">تمام کتابیں نیچے</a></p>
+      </div>
+      <div class="bk-shelf-nav"><button class="bk-shelf-btn" type="button" data-shelf-prev aria-label="پچھلی کتابیں">‹</button><button class="bk-shelf-btn" type="button" data-shelf-next aria-label="اگلی کتابیں">›</button></div>
+    </div>
+    <div class="bk-shelf-row" tabindex="0" aria-label="دل، ذہن اور زمانہ کی کتابیں"><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-8.html" aria-label="قیادت بطورِ امانت کا صفحہ دیکھیں"><img src="../covers/b8.webp" alt="قیادت بطورِ امانت کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-8.html">قیادت بطورِ امانت</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b8.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-23.html" aria-label="ذہنی تھکاوٹ اور گھریلو دباؤ کا صفحہ دیکھیں"><img src="../covers/b23.webp" alt="ذہنی تھکاوٹ اور گھریلو دباؤ کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-23.html">ذہنی تھکاوٹ اور گھریلو دباؤ</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b23.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-24.html" aria-label="باہر کے کام اور خاندانی زندگی کا صفحہ دیکھیں"><img src="../covers/b24.webp" alt="باہر کے کام اور خاندانی زندگی کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-24.html">باہر کے کام اور خاندانی زندگی</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b24.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-25.html" aria-label="بحران کے بعد کی شروعات کا صفحہ دیکھیں"><img src="../covers/b25.webp" alt="بحران کے بعد کی شروعات کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-25.html">بحران کے بعد کی شروعات</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b25.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-30.html" aria-label="مردانہ جذباتی بوجھ کا صفحہ دیکھیں"><img src="../covers/b30.webp" alt="مردانہ جذباتی بوجھ کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-30.html">مردانہ جذباتی بوجھ</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b30.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-32.html" aria-label="اسکرین کی گھنی چھاؤں کا صفحہ دیکھیں"><img src="../covers/b32.webp" alt="اسکرین کی گھنی چھاؤں کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-32.html">اسکرین کی گھنی چھاؤں</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b32.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-33.html" aria-label="سوشل میڈیا اور ازدواجی توقعات کا صفحہ دیکھیں"><img src="../covers/b33.webp" alt="سوشل میڈیا اور ازدواجی توقعات کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-33.html">سوشل میڈیا اور ازدواجی توقعات</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b33.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-34.html" aria-label="نوجوان 18 تا 30 کا صفحہ دیکھیں"><img src="../covers/b34.webp" alt="نوجوان 18 تا 30 کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-34.html">نوجوان 18 تا 30</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b34.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-35.html" aria-label="غیر ملکی ثقافت اور اسلامی شناخت کا صفحہ دیکھیں"><img src="../covers/b35.webp" alt="غیر ملکی ثقافت اور اسلامی شناخت کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-35.html">غیر ملکی ثقافت اور اسلامی شناخت</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b35.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-36.html" aria-label="گھریلو خوراک اور صحت کا صفحہ دیکھیں"><img src="../covers/b36.webp" alt="گھریلو خوراک اور صحت کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-36.html">گھریلو خوراک اور صحت</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b36.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-38.html" aria-label="گھر کی عبادت گاہ کا صفحہ دیکھیں"><img src="../covers/b38.webp" alt="گھر کی عبادت گاہ کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-38.html">گھر کی عبادت گاہ</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b38.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-40.html" aria-label="بحران میں خاندان کا صفحہ دیکھیں"><img src="../covers/b40.webp" alt="بحران میں خاندان کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-40.html">بحران میں خاندان</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b40.html">نمونہ پڑھیں</a></p>
+  </article></div>
+  </div><div class="bk-shelf rv" id="shelf-community">
+    <div class="bk-shelf-head">
+      <div class="bk-shelf-titles"><span class="eyebrow">محلے اور خدمت کے لیے</span>
+      <h3>کمیونٹی و فلاح — 7 کتابیں</h3></div>
+      <div class="bk-shelf-bundle js-bundle" data-indiv="6930" data-regular="4150" data-opening="3320" data-count="7">
+        <p class="bk-bundle-price"><b>3,320 روپے</b> <span>افتتاحی قیمت — 31 دسمبر 2026 تک</span></p>
+        <p class="bk-perbook">تقریباً <b>474 روپے</b> فی کتاب</p>
+        <p class="bk-shelf-bundle-links"><a href="bundle-community.html">مجموعہ دیکھیں</a> · <a href="#cat-community">تمام کتابیں نیچے</a></p>
+      </div>
+      <div class="bk-shelf-nav"><button class="bk-shelf-btn" type="button" data-shelf-prev aria-label="پچھلی کتابیں">‹</button><button class="bk-shelf-btn" type="button" data-shelf-next aria-label="اگلی کتابیں">›</button></div>
+    </div>
+    <div class="bk-shelf-row" tabindex="0" aria-label="کمیونٹی و فلاح کی کتابیں"><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-37.html" aria-label="تہوار و تقریبات کا صفحہ دیکھیں"><img src="../covers/b37.webp" alt="تہوار و تقریبات کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-37.html">تہوار و تقریبات</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b37.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-39.html" aria-label="خاندانی دستاویزات کا صفحہ دیکھیں"><img src="../covers/b39.webp" alt="خاندانی دستاویزات کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-39.html">خاندانی دستاویزات</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b39.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-41.html" aria-label="بڑھاپے کی دہلیز کا صفحہ دیکھیں"><img src="../covers/b41.webp" alt="بڑھاپے کی دہلیز کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-41.html">بڑھاپے کی دہلیز</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b41.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-43.html" aria-label="محلہ و مہمان نوازی کا صفحہ دیکھیں"><img src="../covers/b43.webp" alt="محلہ و مہمان نوازی کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-43.html">محلہ و مہمان نوازی</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b43.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-45.html" aria-label="کفالتِ یتیم کا صفحہ دیکھیں"><img src="../covers/b45.webp" alt="کفالتِ یتیم کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-45.html">کفالتِ یتیم</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b45.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-47.html" aria-label="زکوٰۃ و صدقات کا صفحہ دیکھیں"><img src="../covers/b47.webp" alt="زکوٰۃ و صدقات کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-47.html">زکوٰۃ و صدقات</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b47.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-48.html" aria-label="گھریلو ملازمین کے حقوق کا صفحہ دیکھیں"><img src="../covers/b48.webp" alt="گھریلو ملازمین کے حقوق کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-48.html">گھریلو ملازمین کے حقوق</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="990" data-opening="792"><b>792 روپے</b> <s>990 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b48.html">نمونہ پڑھیں</a></p>
+  </article></div>
+  </div><div class="bk-shelf rv" id="shelf-qiyadat">
+    <div class="bk-shelf-head">
+      <div class="bk-shelf-titles"><span class="eyebrow">قیادت اور ٹیم کے لیے</span>
+      <h3>قیادت سیریز — 5 کتابیں</h3></div>
+      <div class="bk-shelf-bundle js-bundle" data-indiv="6450" data-regular="3870" data-opening="3096" data-count="5">
+        <p class="bk-bundle-price"><b>3,096 روپے</b> <span>افتتاحی قیمت — 31 دسمبر 2026 تک</span></p>
+        <p class="bk-perbook">تقریباً <b>619 روپے</b> فی کتاب</p>
+        <p class="bk-shelf-bundle-links"><a href="bundle-qiyadat.html">مجموعہ دیکھیں</a> · <a href="#cat-qiyadat">تمام کتابیں نیچے</a></p>
+      </div>
+      <div class="bk-shelf-nav"><button class="bk-shelf-btn" type="button" data-shelf-prev aria-label="پچھلی کتابیں">‹</button><button class="bk-shelf-btn" type="button" data-shelf-next aria-label="اگلی کتابیں">›</button></div>
+    </div>
+    <div class="bk-shelf-row" tabindex="0" aria-label="قیادت سیریز کی کتابیں"><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-51.html" aria-label="سیلز کا فن کا صفحہ دیکھیں"><img src="../covers/b51.webp" alt="سیلز کا فن کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-51.html">سیلز کا فن</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1290" data-opening="1032"><b>1,032 روپے</b> <s>1,290 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b51.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-52.html" aria-label="کارپوریٹ کلچر کا صفحہ دیکھیں"><img src="../covers/b52.webp" alt="کارپوریٹ کلچر کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-52.html">کارپوریٹ کلچر</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1290" data-opening="1032"><b>1,032 روپے</b> <s>1,290 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b52.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-53.html" aria-label="بزنس قیادت کا صفحہ دیکھیں"><img src="../covers/b53.webp" alt="بزنس قیادت کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-53.html">بزنس قیادت</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1290" data-opening="1032"><b>1,032 روپے</b> <s>1,290 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b53.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-54.html" aria-label="ٹیم سازی کا صفحہ دیکھیں"><img src="../covers/b54.webp" alt="ٹیم سازی کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-54.html">ٹیم سازی</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1290" data-opening="1032"><b>1,032 روپے</b> <s>1,290 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b54.html">نمونہ پڑھیں</a></p>
+  </article><article class="bk-shelf-card">
+    <a class="bk-shelf-cover" href="book-55.html" aria-label="کسٹمر اور اعتماد کا صفحہ دیکھیں"><img src="../covers/b55.webp" alt="کسٹمر اور اعتماد کا سرورق" width="480" height="681" loading="lazy"></a>
+    <h3 class="bk-shelf-title"><a href="book-55.html">کسٹمر اور اعتماد</a></h3>
+    <p class="bk-shelf-price js-price" data-regular="1290" data-opening="1032"><b>1,032 روپے</b> <s>1,290 روپے</s></p>
+    <p class="bk-shelf-links"><a href="../samples/b55.html">نمونہ پڑھیں</a></p>
+  </article></div>
+  </div>
+</div></section>
+<script>
+(function(){document.querySelectorAll('.bk-shelf').forEach(function(sh){var row=sh.querySelector('.bk-shelf-row');if(!row)return;var step=function(){return Math.max(240,row.clientWidth*0.8);};var rtl=document.documentElement.dir==='rtl';sh.querySelector('[data-shelf-next]').addEventListener('click',function(){row.scrollBy({left:(rtl?-1:1)*step(),behavior:'smooth'});});sh.querySelector('[data-shelf-prev]').addEventListener('click',function(){row.scrollBy({left:(rtl?1:-1)*step(),behavior:'smooth'});});});})();
+</script>
+<section id="bundles" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">مجموعے</span><h2 style="font-size:30px">موضوعاتی مجموعے — مستقل 40% رعایت</h2>
   <p class="bk-sec-lead">ہر مجموعے کی قیمت اس کی کتابوں کی انفرادی قیمتوں سے مستقل طور پر کم رکھی گئی ہے — ہمیشہ کے لیے۔ <span data-open-only>افتتاحی مدت میں اس پر مزید 20% رعایت بھی ہے۔</span></p></div>
   <div class="bk-bundle-grid"><article class="bk-bundle rv">
     <h3><a href="bundle-starter.html">پہلی چار کتابیں (ابتدائی سیٹ)</a></h3>
-    <p class="bk-bundle-count">4 کتابیں</p>
+    <p class="bk-bundle-headline">4 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <details class="bk-bundle-titles"><summary>شامل کتابیں دیکھیں</summary><ul><li>شادی سے پہلے 7 ضروری باتیں</li><li>پہلا سال</li><li>7 Conversations Before Nikah</li><li>بچے کا غصہ، والدین کا راستہ</li></ul></details>
     <div class="js-bundle" data-indiv="4360" data-regular="2610" data-opening="2088" data-count="4">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>4,360 روپے</s> · مجموعے کی قیمت: 2,610 روپے · افتتاحی بچت: 2,272 روپے</p>
@@ -1429,7 +1815,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article><article class="bk-bundle rv">
     <h3><a href="bundle-shadi.html">شادی مجموعہ</a></h3>
-    <p class="bk-bundle-count">7 کتابیں</p>
+    <p class="bk-bundle-headline">7 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <details class="bk-bundle-titles"><summary>شامل کتابیں دیکھیں</summary><ul><li>شادی سے پہلے 7 ضروری باتیں</li><li>پہلا سال</li><li>7 Conversations Before Nikah</li><li>رشتہ کی تلاش</li><li>تاخیرِ شادی</li><li>علیحدگی کے بعد کا سفر</li><li>شادی کی آسان راہ</li></ul></details>
     <div class="js-bundle" data-indiv="7130" data-regular="4270" data-opening="3416" data-count="7">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>7,130 روپے</s> · مجموعے کی قیمت: 4,270 روپے · افتتاحی بچت: 3,714 روپے</p>
@@ -1444,7 +1830,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article><article class="bk-bundle rv">
     <h3><a href="bundle-walidain.html">والدین مجموعہ</a></h3>
-    <p class="bk-bundle-count">9 کتابیں</p>
+    <p class="bk-bundle-headline">9 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <details class="bk-bundle-titles"><summary>شامل کتابیں دیکھیں</summary><ul><li>بچے کا غصہ، والدین کا راستہ</li><li>پہلے پانچ سال</li><li>سکول کا دور</li><li>نوعمری کا طوفان</li><li>بیٹی کی تربیت</li><li>بیٹے کی تربیت</li><li>اکلوتا بچہ</li><li>خصوصی ضروریات کے بچے</li><li>دادا دادی اور پوتے پوتیاں</li></ul></details>
     <div class="js-bundle" data-indiv="9110" data-regular="5460" data-opening="4368" data-count="9">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>9,110 روپے</s> · مجموعے کی قیمت: 5,460 روپے · افتتاحی بچت: 4,742 روپے</p>
@@ -1459,7 +1845,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article><article class="bk-bundle rv">
     <h3><a href="bundle-ghar.html">گھر، رشتے اور کردار</a></h3>
-    <p class="bk-bundle-count">15 کتابیں</p>
+    <p class="bk-bundle-headline">15 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <details class="bk-bundle-titles"><summary>شامل کتابیں دیکھیں</summary><ul><li>لڑائی کی جڑیں</li><li>حِلم</li><li>گھر کا رہنما</li><li>گھر کا مالی سکون</li><li>باپ ہونا کافی نہیں</li><li>ایک گھر، دو نسلیں</li><li>سسرال کے رشتے</li><li>خاتونِ خانہ کی تدبیر</li><li>گھر میں بات چیت کے آداب</li><li>شکرگزاری اور مودت</li><li>معذرت اور درگزر</li><li>حسد اور موازنہ</li><li>اصلاحِ ذاتِ البین</li><li>رشتہ داروں کے حقوق</li><li>خاندانی میراث</li></ul></details>
     <div class="js-bundle" data-indiv="15850" data-regular="9510" data-opening="7608" data-count="15">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>15,850 روپے</s> · مجموعے کی قیمت: 9,510 روپے · افتتاحی بچت: 8,242 روپے</p>
@@ -1474,7 +1860,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article><article class="bk-bundle rv">
     <h3><a href="bundle-dil.html">دل، ذہن اور زمانہ</a></h3>
-    <p class="bk-bundle-count">12 کتابیں</p>
+    <p class="bk-bundle-headline">12 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <details class="bk-bundle-titles"><summary>شامل کتابیں دیکھیں</summary><ul><li>قیادت بطورِ امانت</li><li>ذہنی تھکاوٹ اور گھریلو دباؤ</li><li>باہر کے کام اور خاندانی زندگی</li><li>بحران کے بعد کی شروعات</li><li>مردانہ جذباتی بوجھ</li><li>اسکرین کی گھنی چھاؤں</li><li>سوشل میڈیا اور ازدواجی توقعات</li><li>نوجوان 18 تا 30</li><li>غیر ملکی ثقافت اور اسلامی شناخت</li><li>گھریلو خوراک اور صحت</li><li>گھر کی عبادت گاہ</li><li>بحران میں خاندان</li></ul></details>
     <div class="js-bundle" data-indiv="11880" data-regular="7120" data-opening="5696" data-count="12">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>11,880 روپے</s> · مجموعے کی قیمت: 7,120 روپے · افتتاحی بچت: 6,184 روپے</p>
@@ -1489,7 +1875,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article><article class="bk-bundle rv">
     <h3><a href="bundle-community.html">کمیونٹی و فلاح</a></h3>
-    <p class="bk-bundle-count">7 کتابیں</p>
+    <p class="bk-bundle-headline">7 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <details class="bk-bundle-titles"><summary>شامل کتابیں دیکھیں</summary><ul><li>تہوار و تقریبات</li><li>خاندانی دستاویزات</li><li>بڑھاپے کی دہلیز</li><li>محلہ و مہمان نوازی</li><li>کفالتِ یتیم</li><li>زکوٰۃ و صدقات</li><li>گھریلو ملازمین کے حقوق</li></ul></details>
     <div class="js-bundle" data-indiv="6930" data-regular="4150" data-opening="3320" data-count="7">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>6,930 روپے</s> · مجموعے کی قیمت: 4,150 روپے · افتتاحی بچت: 3,610 روپے</p>
@@ -1504,7 +1890,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article><article class="bk-bundle rv">
     <h3><a href="bundle-qiyadat.html">قیادت سیریز</a></h3>
-    <p class="bk-bundle-count">5 کتابیں</p>
+    <p class="bk-bundle-headline">5 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <details class="bk-bundle-titles"><summary>شامل کتابیں دیکھیں</summary><ul><li>سیلز کا فن</li><li>کارپوریٹ کلچر</li><li>بزنس قیادت</li><li>ٹیم سازی</li><li>کسٹمر اور اعتماد</li></ul></details>
     <div class="js-bundle" data-indiv="6450" data-regular="3870" data-opening="3096" data-count="5">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>6,450 روپے</s> · مجموعے کی قیمت: 3,870 روپے · افتتاحی بچت: 3,354 روپے</p>
@@ -1519,7 +1905,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article><article class="bk-bundle rv bk-bundle-feat">
     <h3><a href="bundle-full.html">مکمل کیٹلاگ</a></h3>
-    <p class="bk-bundle-count">55 کتابیں</p>
+    <p class="bk-bundle-headline">55 کتابیں · ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل</p>
     <p class="bk-bundle-all">کیٹلاگ کی تمام 55 کتابیں — چھوں موضوعاتی حصوں سمیت۔</p>
     <div class="js-bundle" data-indiv="57350" data-regular="34410" data-opening="27528" data-count="55">
     <p class="bk-bundle-sums">انفرادی مجموعہ: <s>57,350 روپے</s> · مجموعے کی قیمت: 34,410 روپے · افتتاحی بچت: 29,822 روپے</p>
@@ -1534,7 +1920,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     </div>
   </article></div>
 </div></section>
-<section id="gift" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
+<section id="gift" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">تحفہ</span><h2 style="font-size:30px">اپنی مرضی کی کتابیں چنیں — تحفہ ہمارا</h2>
   <p class="bk-sec-lead">اپنی پسند کی کتابیں منتخب کریں، تحفے بھی حاصل کریں۔ 5 تا 9 پر ایک تحفہ، 10 تا 19 پر تین، 20+ پر آٹھ۔ تحفہ = آپ کی چنی ہوئی کتابوں میں سب سے سستی کتاب(یں) مفت۔ مجموعے تحفہ گنتی میں شامل نہیں۔ یہ نظام مستقل ہے — افتتاحی مدت تک محدود نہیں۔</p></div>
   <div class="bk-gift-grid">
@@ -1544,7 +1930,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
   <p class="bk-note rv">موضوعاتی مجموعے کارٹ میں اپنی مقررہ قیمت پر الگ لائن کی حیثیت سے آتے ہیں؛ ان کی کتابیں تحفے کی گنتی میں شامل نہیں ہوتیں، اور تحفہ مجموعے کے اندر نہیں لگتا۔ ہر کتاب کے ساتھ مفت مشق نامہ بھی شامل ہے۔</p>
 </div></section>
-<section id="cat-shadi" style="padding-top:34px" class="sec-light"><div class="wrap">
+<section id="cat-shadi" style="padding-top:34px" class="sec-dark"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">شادی مجموعہ</span><h2 style="font-size:30px">شادی مجموعہ — 7 کتابیں</h2>
   <p class="bk-sec-lead">نکاح سے پہلے کی گفتگوئیں، شادی کا پہلا سال، رشتے کی تلاش، تاخیر، علیحدگی کے بعد کا سفر اور شادی کی آسانیاں۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-1">
@@ -1668,7 +2054,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-ghar" style="padding-top:34px" class="sec-dark"><div class="wrap">
+<section id="cat-ghar" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">گھر، رشتے اور کردار</span><h2 style="font-size:30px">گھر، رشتے اور کردار — 15 کتابیں</h2>
   <p class="bk-sec-lead">گھر کی رہنمائی، حِلم، مالی سکون، سسرال، بات چیت کے آداب، شکر و مودت، معذرت، حسد، اصلاح اور رشتہ داروں کے حقوق۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-5">
@@ -1928,7 +2314,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-walidain" style="padding-top:34px" class="sec-light"><div class="wrap">
+<section id="cat-walidain" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">والدین مجموعہ</span><h2 style="font-size:30px">والدین مجموعہ — 9 کتابیں</h2>
   <p class="bk-sec-lead">بچے کا غصہ، پہلے پانچ سال، سکول کا دور، نوعمری، بیٹی و بیٹے کی تربیت، اکلوتا بچہ، خصوصی ضروریات اور دادا دادی۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-4">
@@ -2086,7 +2472,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-dil" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
+<section id="cat-dil" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">دل، ذہن اور زمانہ</span><h2 style="font-size:30px">دل، ذہن اور زمانہ — 12 کتابیں</h2>
   <p class="bk-sec-lead">قیادت بطورِ امانت، ذہنی تھکاوٹ، باہر کے کام، بحران کے بعد کی شروعات، مردانہ بوجھ، اسکرین، سوشل میڈیا، نوجوان، ثقافت، خوراک، عبادت اور بحران میں خاندان۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-8">
@@ -2295,7 +2681,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-community" style="padding-top:34px" class="sec-light"><div class="wrap">
+<section id="cat-community" style="padding-top:34px" class="sec-dark"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">کمیونٹی و فلاح</span><h2 style="font-size:30px">کمیونٹی و فلاح — 7 کتابیں</h2>
   <p class="bk-sec-lead">تہوار و تقریبات، خاندانی دستاویزات، بڑھاپے کی دہلیز، محلہ و مہمان نوازی، کفالتِ یتیم، زکوٰۃ و صدقات اور گھریلو ملازمین کے حقوق۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-37">
@@ -2419,7 +2805,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
 </article></div>
 </div></section>
-<section id="cat-qiyadat" style="padding-top:34px" class="sec-dark"><div class="wrap">
+<section id="cat-qiyadat" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">قیادت سیریز</span><h2 style="font-size:30px">قیادت سیریز — 5 کتابیں</h2>
   <p class="bk-sec-lead">سیلز کا فن، کارپوریٹ کلچر، بزنس قیادت، ٹیم سازی اور گاہک کا اعتماد — عرفان اسلم و عمران اسلم کی مشترکہ سیریز۔</p></div>
   <div class="bk-grid"><article class="bk-card rv" id="card-51">
@@ -2508,7 +2894,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
     <p class="bk-card-links"><a class="lnk" href="../samples/b55.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-55.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
 </article></div>
-</div></section><section id="faq" style="padding-top:34px" class="sec-light"><div class="wrap">
+</div></section><section id="faq" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">سوالات</span><h2 style="font-size:30px">خریدنے سے پہلے — عام سوالات</h2>
   <p class="bk-sec-lead">جو باتیں خریدنے سے پہلے پوچھی جاتی ہیں — وہی جواب جو پالیسیوں میں لکھے ہیں، مختصر یہیں۔</p></div>
   <div class="bk-faq">
@@ -2520,7 +2906,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
   </div>
   <div class="note rv" style="margin-top:20px">مکمل تفصیل: <a href="refund.html" style="color:var(--sea2)">واپسی و تبدیلی</a> · <a href="delivery.html" style="color:var(--sea2)">ترسیل و رسائی</a> · <a href="terms.html" style="color:var(--sea2)">خرید کی شرائط</a></div>
 </div></section>
-<section style="padding-top:8px" class="sec-dark sec-sea"><div class="wrap">
+<section style="padding-top:8px" class="sec-light"><div class="wrap">
   <div class="big-cta rv"><span class="eyebrow">مصنف</span><h2>عمران اسلم</h2><p>AIDE کے بانی — لائف کوچ و ٹرینر۔ یہ شیلف اصل کوچنگ کے کمروں اور پاکستانی گھروں سے نکلی ہے: وہی کمرے، وہی سوالات، اب کاغذ پر۔</p><a class="btn ghost magnetic" href="about.html">عمران کا مزید تعارف</a></div>
 </div></section>
 
@@ -2557,7 +2943,7 @@ body.loc-ur .sg-table th,body.loc-ar .sg-table th{letter-spacing:0;font-size:13p
 (function(){function go(){var m=/^#book(\d+)$/.exec(location.hash||'');if(m){var q=location.search||'';location.replace('book-'+m[1]+'.html'+q);}}go();window.addEventListener('hashchange',go);})();
 </script>
 
-<section style="padding-top:8px" class="sec-light"><div class="wrap"><div class="closing rv" style="margin-top:44px">
+<section style="padding-top:8px" class="sec-dark"><div class="wrap"><div class="closing rv" style="margin-top:44px">
     <div class="closing-in"><h2>گفتگو سے آغاز کریں۔</h2><p>وٹس ایپ پر پندرہ مفت منٹ۔ جو دل میں ہے کہیں — ہم مل کر ایماندارانہ اگلا قدم تلاش کریں گے، چاہے وہ قدم ہم نہ ہوں۔</p><div class="cta-row"><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">وٹس ایپ پر آغاز کریں ↗</a><span class="cta-note">blugul1@gmail.com · بھمبر، آزاد کشمیر</span></div></div>
   </div>
 </div></section>
