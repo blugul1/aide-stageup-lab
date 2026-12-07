@@ -1409,6 +1409,8 @@ section.bk-sec-hide{display:none!important}
 .bp-same-card span{display:block;margin-top:8px;font-size:13px;line-height:1.9;color:var(--muted)}
 @media(max-width:720px){.bp-same-row{grid-template-columns:repeat(3,1fr)}}
 
+.bp-back{margin-bottom:14px}.bp-back a{color:var(--aurora,#3DF5A6);text-decoration:none;font-weight:700;font-size:14.5px}
+
 </style>
 </head>
 <body class="loc-ur">
@@ -1566,6 +1568,7 @@ section.bk-sec-hide{display:none!important}
   <div class="cta-row"><a class="btn magnetic" href="../samples/b45.html">ابتدائی صفحات پڑھیں</a><a class="btn ghost magnetic" href="coaching.html">مفت ڈسکوری کال بک کریں</a></div></div>
 </div></div></section>
 <section class="bp-nav sec-dark"><div class="wrap">
+  <p class="bp-back"><a href="books.html">تمام کتابوں پر واپس جائیں</a></p>
   <div class="bp-pn-row"><a class="bp-pn prev" href="book-43.html"><span>پچھلی کتاب</span><b lang="ur">محلہ و مہمان نوازی</b></a><a class="bp-pn next" href="book-47.html"><span>اگلی کتاب</span><b lang="ur">زکوٰۃ و صدقات</b></a></div>
   <h3 class="bp-same-h">اسی شیلف سے مزید</h3>
   <div class="bp-same-row"><a class="bp-same-card" href="book-37.html"><img src="../covers/b37.webp" alt="تہوار و تقریبات" loading="lazy"><span lang="ur">تہوار و تقریبات</span></a><a class="bp-same-card" href="book-39.html"><img src="../covers/b39.webp" alt="خاندانی دستاویزات" loading="lazy"><span lang="ur">خاندانی دستاویزات</span></a><a class="bp-same-card" href="book-41.html"><img src="../covers/b41.webp" alt="بڑھاپے کی دہلیز" loading="lazy"><span lang="ur">بڑھاپے کی دہلیز</span></a><a class="bp-same-card" href="book-43.html"><img src="../covers/b43.webp" alt="محلہ و مہمان نوازی" loading="lazy"><span lang="ur">محلہ و مہمان نوازی</span></a><a class="bp-same-card" href="book-47.html"><img src="../covers/b47.webp" alt="زکوٰۃ و صدقات" loading="lazy"><span lang="ur">زکوٰۃ و صدقات</span></a><a class="bp-same-card" href="book-48.html"><img src="../covers/b48.webp" alt="گھریلو ملازمین کے حقوق" loading="lazy"><span lang="ur">گھریلو ملازمین کے حقوق</span></a></div>
@@ -2124,6 +2127,28 @@ b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0de
       ch.classList.add('on'); state.author=ch.getAttribute('data-author'); apply();
     });
   });
+  document.querySelectorAll('[data-filter-cluster]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var c=a.getAttribute('data-filter-cluster');
+      tools.querySelectorAll('[data-cluster]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cluster')===c);});
+      state.cluster=c; apply();
+    });
+  });
+  try{
+    var qs=new URLSearchParams(location.search);
+    if(qs.get('q')){state.q=qs.get('q'); input.value=state.q;}
+    if(qs.get('c')){state.cluster=qs.get('c'); tools.querySelectorAll('[data-cluster]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cluster')===state.cluster);});}
+    if(qs.get('a')){state.author=qs.get('a'); tools.querySelectorAll('[data-author]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-author')===state.author);});}
+  }catch(e){}
+  var _origApply=apply;
+  apply=function(){ _origApply();
+    try{ var u=new URL(location.href);
+      state.q?u.searchParams.set('q',state.q):u.searchParams.delete('q');
+      state.cluster!=='all'?u.searchParams.set('c',state.cluster):u.searchParams.delete('c');
+      state.author!=='all'?u.searchParams.set('a',state.author):u.searchParams.delete('a');
+      history.replaceState(null,'',u);
+    }catch(e){}
+  };
   clearBtn.addEventListener('click',function(){
     state={q:'',cluster:'all',author:'all',sort:'default'}; input.value=''; sortSel.value='default';
     tools.querySelectorAll('.bk-chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cluster')==='all'||x.getAttribute('data-author')==='all');});
