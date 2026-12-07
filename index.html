@@ -1020,6 +1020,12 @@ html[data-theme="night"] .uswa div{background:rgba(14,34,73,.45)}
   .mint-reader b{font-size:16.5px}
   .mint-reader p{color:rgba(237,243,251,.75);font-size:14.5px;margin-top:4px;line-height:1.9}
   html[lang="ur"] .mint-reader p{line-height:2.1}
+  .mint-ribbon{position:absolute;border-radius:50%;filter:blur(46px);mix-blend-mode:screen}
+  .mint-ribbon.r1{width:70vw;height:15vw;left:15%;top:16%;background:linear-gradient(100deg,transparent,rgba(64,255,190,.5) 45%,rgba(64,220,255,.32) 65%,transparent);transform:rotate(-7deg)}
+  .mint-ribbon.r2{width:55vw;height:11vw;left:26%;top:26%;background:linear-gradient(100deg,transparent,rgba(80,255,170,.42) 50%,transparent);transform:rotate(-5deg)}
+  .mint-ribbon.r3{width:44vw;height:9vw;left:34%;top:36%;background:linear-gradient(100deg,transparent,rgba(120,255,210,.3) 50%,transparent);transform:rotate(-4deg)}
+  .mint-sil{position:absolute;left:0;right:0;bottom:0;width:100%;height:220px}
+  .mint-hero .mint-card{position:relative;z-index:3}
   @media (max-width:720px){.mint-hero{padding-top:120px}.mint-card-body{grid-template-columns:1fr}.mint-rail{flex-direction:row;flex-wrap:wrap;border-inline-end:none;border-bottom:1px solid rgba(120,200,180,.16)}.mint-covers img{width:84px}}
 
 
@@ -1089,7 +1095,7 @@ html[lang="ur"] .lead-form .lf-note{font-size:16px}
 </nav>
 
 <header class="mint-hero" id="top">
-  <div class="mint-aurora" aria-hidden="true"><span class="mint-blob b1"></span><span class="mint-blob b2"></span><span class="mint-blob b3"></span><span class="mint-stars"></span></div>
+  <div class="mint-aurora" aria-hidden="true"><span class="mint-stars"></span><span class="mint-ribbon r1"></span><span class="mint-ribbon r2"></span><span class="mint-ribbon r3"></span><span class="mint-blob b1"></span><span class="mint-blob b2"></span><svg class="mint-sil" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0,320 L0,210 Q90,150 150,190 Q210,120 300,180 Q380,230 470,320 Z" fill="#03101E" opacity=".85"/><path d="M1440,320 L1440,190 Q1350,130 1290,185 Q1210,110 1120,190 Q1030,250 960,320 Z" fill="#03101E" opacity=".85"/><path d="M0,320 L0,270 Q200,220 420,275 Q700,320 1440,320 L1440,320 Z" fill="#020C17"/></svg></div>
   <div class="wrap mint-in">
     <div class="emblem" aria-hidden="true"><img src="aide-logo-dome.png" alt=""></div>
     <p class="hero-brand mint-brand" dir="ltr"><b>AIDE</b><span class="hb-dot" aria-hidden="true"></span><span class="hb-tag">From Awareness to Excellence</span></p>
