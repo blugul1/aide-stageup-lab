@@ -26,8 +26,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#040B1C; --navy:#0A1A3B; --navy2:#0C2241; --sea:#3DAB94; --sea-hi:#4FBFA7; --sea2:#4FBFA7;
-  --ink:#EDF3FB; --muted:#A9BEDD; --bronze:#C9A227; --gold:#E9C767; --line:#1E3A5F;
+  --canvas:#0B1426; --navy:#0A1A3B; --navy2:#0C2241; --sea:#3DAB94; --sea-hi:#3DF5A6; --sea2:#4FBFA7; --aurora:#3DF5A6;
+  --ink:#EEF2F6; --muted:#A9BEDD; --bronze:#C9A227; --gold:#E9C767; --line:#1E3A5F;
   --glass:rgba(16,36,72,.55); --glass-brd:rgba(120,180,220,.22);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -43,7 +43,7 @@ img{max-width:100%;display:block}
 /* ambient aurora — brand colours, alive */
 .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
-.orb.sea{width:56vw;height:56vw;background:radial-gradient(circle,rgba(61,171,148,.34),transparent 65%);top:-18vw;inset-inline-end:-14vw;animation:drift1 26s ease-in-out infinite alternate}
+.orb.sea{width:56vw;height:56vw;background:radial-gradient(circle,rgba(61,245,166,.26),transparent 65%);top:-18vw;inset-inline-end:-14vw;animation:drift1 26s ease-in-out infinite alternate}
 .orb.deep{width:48vw;height:48vw;background:radial-gradient(circle,rgba(38,84,168,.5),transparent 65%);bottom:-20vw;inset-inline-start:-12vw;animation:drift2 32s ease-in-out infinite alternate}
 .orb.bronze{width:26vw;height:26vw;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 65%);top:38%;inset-inline-start:56%;animation:drift1 38s ease-in-out infinite alternate-reverse}
 @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,5vh) scale(1.14)}}
@@ -1373,6 +1373,42 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 .bk-bundle-headline{color:var(--bronze);font-size:13.5px;font-weight:700;margin-top:2px}
 @media(max-width:640px){.bk-shelf-card{flex-basis:128px}.bk-shelf-bundle{flex:1 1 100%}}
 
+/* books tools: sticky search + filters (8 Dec 2026) */
+.bk-tools{position:sticky;top:66px;z-index:40;margin-top:18px;background:rgba(11,20,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.bk-tools-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.bk-search{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
+.bk-search span,.bk-sort span{font-size:12.5px;color:var(--muted);font-weight:700}
+.bk-search input{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);font:inherit;font-size:16px;width:100%}
+.bk-search input:focus{border-color:var(--aurora,#3DF5A6);outline:none;box-shadow:0 0 0 3px rgba(61,245,166,.18)}
+.bk-sort{display:flex;flex-direction:column;gap:6px}
+.bk-sort select{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink);font:inherit;font-size:15px}
+.bk-sort select option{color:#0A1A3B}
+.bk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bk-chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;transition:all .2s}
+.bk-chip:hover{color:var(--ink);border-color:var(--sea)}
+.bk-chip.on{background:var(--aurora,#3DF5A6);border-color:var(--aurora,#3DF5A6);color:#0B1426;font-weight:800}
+.bk-chip.bk-clear{border-color:var(--bronze);color:var(--gold)}
+.bk-results{margin-top:12px;color:var(--aurora,#3DF5A6);font-weight:700;font-size:14.5px}
+.bk-empty{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.bk-empty p{color:var(--muted);margin-bottom:12px}
+.bk-card.bk-hide{display:none!important}
+section.bk-sec-hide{display:none!important}
+@media(max-width:720px){.bk-tools{top:60px;padding:12px}.bk-sort{flex:1 1 160px}}
+/* book page prev/next + same shelf */
+.bp-nav{padding-top:10px}
+.bp-pn-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bp-pn{flex:1 1 240px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;background:var(--glass)}
+.bp-pn span{font-size:12.5px;color:var(--aurora,#3DF5A6);font-weight:700}
+.bp-pn b{font-size:16px;line-height:1.9}
+.bp-pn.next{text-align:end;align-items:flex-end}
+.bp-pn-off{flex:1 1 240px}
+.bp-same-h{margin:26px 0 14px;font-size:19px}
+.bp-same-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.bp-same-card{text-decoration:none;color:var(--ink);text-align:center}
+.bp-same-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.bp-same-card span{display:block;margin-top:8px;font-size:13px;line-height:1.9;color:var(--muted)}
+@media(max-width:720px){.bp-same-row{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 </head>
 <body class="loc-ur">
@@ -1439,8 +1475,38 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
   <nav class="bk-jump rv" aria-label="کیٹلاگ کے حصے">
     <a href="#shelves">شیلفیں</a><a href="#bundles">مجموعے</a><a href="#gift">تحفہ</a><a href="#cat-shadi">شادی</a><a href="#cat-ghar">گھر و رشتے</a><a href="#cat-walidain">والدین</a><a href="#cat-dil">دل و ذہن</a><a href="#cat-community">کمیونٹی</a><a href="#cat-qiyadat">قیادت</a><a href="#faq">سوالات</a>
   </nav>
+  <div class="bk-tools" id="bkTools">
+    <div class="bk-tools-row">
+      <label class="bk-search"><span>تلاش</span><input id="bkSearch" type="search" placeholder="کتاب، موضوع یا مصنف تلاش کریں…" autocomplete="off" aria-label="کتابیں تلاش کریں"></label>
+      <label class="bk-sort"><span>ترتیب</span><select id="bkSort" aria-label="ترتیب">
+        <option value="default">اصل ترتیب</option><option value="price-asc">قیمت: کم سے زیادہ</option><option value="price-desc">قیمت: زیادہ سے کم</option><option value="title">عنوان کے حساب سے</option>
+      </select></label>
+    </div>
+    <div class="bk-chips" role="group" aria-label="موضوع چنیں">
+      <button class="bk-chip on" type="button" data-cluster="all">تمام موضوعات</button>
+      <button class="bk-chip" type="button" data-cluster="shadi">شادی سے پہلے اور بعد</button>
+      <button class="bk-chip" type="button" data-cluster="ghar">گھر کے رشتے</button>
+      <button class="bk-chip" type="button" data-cluster="walidain">نئے والدین</button>
+      <button class="bk-chip" type="button" data-cluster="dil">دل اور ذہن</button>
+      <button class="bk-chip" type="button" data-cluster="community">محلہ اور خدمت</button>
+      <button class="bk-chip" type="button" data-cluster="qiyadat">قیادت اور ٹیم</button>
+    </div>
+    <div class="bk-chips" role="group" aria-label="مصنف چنیں">
+      <button class="bk-chip on" type="button" data-author="all">تمام مصنفین</button>
+      <button class="bk-chip" type="button" data-author="imran">عمران اسلم</button>
+      <button class="bk-chip" type="button" data-author="ammara">سیدہ عمارہ زیدی</button>
+      <button class="bk-chip" type="button" data-author="halima">حلیمہ سعدیہ کے ساتھ</button>
+      <button class="bk-chip" type="button" data-author="irfan">عرفان اسلم کے ساتھ</button>
+      <button class="bk-chip bk-clear" type="button" id="bkClear" hidden>فلٹر صاف کریں</button>
+    </div>
+    <p class="bk-results" id="bkResults" hidden></p>
+    <div class="bk-empty" id="bkEmpty" hidden>
+      <p>اس تلاش میں کوئی کتاب نہیں ملی۔ لفظ بدل کر دیکھیں، یا واٹس ایپ پر پوچھ لیں، ہم رہنمائی کر دیں گے۔</p>
+      <a class="btn magnetic" href="https://wa.me/923309222029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%D8%8C%20%D9%85%D8%AC%DA%BE%DB%92%20%DA%A9%D8%AA%D8%A7%D8%A8%20%DA%A9%DB%8C%20%D8%B1%DB%81%D9%86%D9%85%D8%A7%D8%A6%DB%8C%20%DA%86%D8%A7%DB%81%DB%8C%DB%92%DB%94" target="_blank" rel="noopener">واٹس ایپ پر پوچھیں</a>
+    </div>
+  </div>
 </div></section>
-<section id="shelves" style="padding-top:34px" class="sec-light"><div class="wrap">
+<section id="shelves" class="bk-discovery sec-light" style="padding-top:34px"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">شیلفیں</span><h2 style="font-size:30px">اپنی ضرورت کی شیلف چنیں</h2>
   <p class="bk-sec-lead">چھ شیلفیں، ہر شیلف ایک ضرورت کے لیے۔ سرورق پر کلک کریں تو کتاب کا صفحہ کھلے گا؛ ہر کتاب کے ابتدائی صفحات مطالعے کے لیے کھلے ہیں، اور ہر کتاب کے ساتھ مفت مشق نامہ اور چار فارمیٹ شامل ہیں۔</p></div>
   <div class="bk-shelf rv" id="shelf-shadi">
@@ -1795,7 +1861,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <script>
 (function(){document.querySelectorAll('.bk-shelf').forEach(function(sh){var row=sh.querySelector('.bk-shelf-row');if(!row)return;var step=function(){return Math.max(240,row.clientWidth*0.8);};var rtl=document.documentElement.dir==='rtl';sh.querySelector('[data-shelf-next]').addEventListener('click',function(){row.scrollBy({left:(rtl?-1:1)*step(),behavior:'smooth'});});sh.querySelector('[data-shelf-prev]').addEventListener('click',function(){row.scrollBy({left:(rtl?1:-1)*step(),behavior:'smooth'});});});})();
 </script>
-<section id="bundles" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
+<section id="bundles" class="bk-discovery sec-dark sec-sea" style="padding-top:34px"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">مجموعے</span><h2 style="font-size:30px">موضوعاتی مجموعے — مستقل 40% رعایت</h2>
   <p class="bk-sec-lead">ہر مجموعے کی قیمت اس کی کتابوں کی انفرادی قیمتوں سے مستقل طور پر کم رکھی گئی ہے — ہمیشہ کے لیے۔ <span data-open-only>افتتاحی مدت میں اس پر مزید 20% رعایت بھی ہے۔</span></p></div>
   <div class="bk-bundle-grid"><article class="bk-bundle rv">
@@ -1920,7 +1986,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
   </article></div>
 </div></section>
-<section id="gift" style="padding-top:34px" class="sec-light"><div class="wrap">
+<section id="gift" class="bk-discovery sec-light" style="padding-top:34px"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">تحفہ</span><h2 style="font-size:30px">اپنی مرضی کی کتابیں چنیں — تحفہ ہمارا</h2>
   <p class="bk-sec-lead">اپنی پسند کی کتابیں منتخب کریں، تحفے بھی حاصل کریں۔ 5 تا 9 پر ایک تحفہ، 10 تا 19 پر تین، 20+ پر آٹھ۔ تحفہ = آپ کی چنی ہوئی کتابوں میں سب سے سستی کتاب(یں) مفت۔ مجموعے تحفہ گنتی میں شامل نہیں۔ یہ نظام مستقل ہے — افتتاحی مدت تک محدود نہیں۔</p></div>
   <div class="bk-gift-grid">
@@ -1933,7 +1999,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <section id="cat-shadi" style="padding-top:34px" class="sec-dark"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">شادی مجموعہ</span><h2 style="font-size:30px">شادی مجموعہ — 7 کتابیں</h2>
   <p class="bk-sec-lead">نکاح سے پہلے کی گفتگوئیں، شادی کا پہلا سال، رشتے کی تلاش، تاخیر، علیحدگی کے بعد کا سفر اور شادی کی آسانیاں۔</p></div>
-  <div class="bk-grid"><article class="bk-card rv" id="card-1">
+  <div class="bk-grid"><article class="bk-card rv" id="card-1" data-cluster="shadi" data-author="imran" data-price="792" data-n="1" data-search="شادی سے پہلے 7 ضروری باتیں نکاح سے پہلے پوچھنے کے وہ سوال جو پہلے سال کی لڑائی بچا لیتے ہیں شادی مجموعہ شادی سے پہلے اور بعد عمران اسلم shadi marriage nikah rishta book 1">
   <a class="bk-card-cover" href="book-1.html" aria-label="شادی سے پہلے 7 ضروری باتیں کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b1.webp" alt="شادی سے پہلے 7 ضروری باتیں کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · شادی مجموعہ</p>
@@ -1950,7 +2016,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b1.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-1.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-2">
+</article><article class="bk-card rv" id="card-2" data-cluster="shadi" data-author="imran" data-price="712" data-n="2" data-search="پہلا سال نکاح کے بعد محبت، سمجھ اور ساتھ نبھانے کی عملی رہنمائی شادی مجموعہ شادی سے پہلے اور بعد عمران اسلم shadi marriage nikah rishta book 2">
   <a class="bk-card-cover" href="book-2.html" aria-label="پہلا سال کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b2.webp" alt="پہلا سال کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · شادی مجموعہ</p>
@@ -1967,7 +2033,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b2.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-2.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-3">
+</article><article class="bk-card rv" id="card-3" data-cluster="shadi" data-author="imran" data-price="1032" data-n="3" data-search="7 Conversations Before Nikah A South Asian Couple&#x27;s Guide شادی مجموعہ شادی سے پہلے اور بعد Imran Aslam shadi marriage nikah rishta book 3">
   <a class="bk-card-cover" href="book-3.html" aria-label="7 Conversations Before Nikah کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b3.webp" alt="7 Conversations Before Nikah کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">انگریزی · شادی مجموعہ</p>
@@ -1984,7 +2050,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b3.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-3.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-12">
+</article><article class="bk-card rv" id="card-12" data-cluster="shadi" data-author="ammara-joint" data-price="792" data-n="12" data-search="رشتہ کی تلاش معیار، مشورہ اور توکل شادی مجموعہ شادی سے پہلے اور بعد عمران اسلم و سیدہ عمارہ زیدی shadi marriage nikah rishta book 12">
   <a class="bk-card-cover" href="book-12.html" aria-label="رشتہ کی تلاش کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b12.webp" alt="رشتہ کی تلاش کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · شادی مجموعہ</p>
@@ -2001,7 +2067,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b12.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-12.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-14">
+</article><article class="bk-card rv" id="card-14" data-cluster="shadi" data-author="imran" data-price="792" data-n="14" data-search="تاخیرِ شادی انتظار، صبر اور دعا شادی مجموعہ شادی سے پہلے اور بعد عمران اسلم shadi marriage nikah rishta book 14">
   <a class="bk-card-cover" href="book-14.html" aria-label="تاخیرِ شادی کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b14.webp" alt="تاخیرِ شادی کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · شادی مجموعہ</p>
@@ -2018,7 +2084,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b14.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-14.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-15">
+</article><article class="bk-card rv" id="card-15" data-cluster="shadi" data-author="ammara-joint" data-price="792" data-n="15" data-search="علیحدگی کے بعد کا سفر بچوں کی تربیت اور باہمی مصلحت شادی مجموعہ شادی سے پہلے اور بعد عمران اسلم و سیدہ عمارہ زیدی shadi marriage nikah rishta book 15">
   <a class="bk-card-cover" href="book-15.html" aria-label="علیحدگی کے بعد کا سفر کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b15.webp" alt="علیحدگی کے بعد کا سفر کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · شادی مجموعہ</p>
@@ -2035,7 +2101,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b15.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-15.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-50">
+</article><article class="bk-card rv" id="card-50" data-cluster="shadi" data-author="imran" data-price="792" data-n="50" data-search="شادی کی آسان راہ جہیز و دکھاوے سے نجات شادی مجموعہ شادی سے پہلے اور بعد عمران اسلم shadi marriage nikah rishta book 50">
   <a class="bk-card-cover" href="book-50.html" aria-label="شادی کی آسان راہ کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b50.webp" alt="شادی کی آسان راہ کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · شادی مجموعہ</p>
@@ -2057,7 +2123,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <section id="cat-ghar" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">گھر، رشتے اور کردار</span><h2 style="font-size:30px">گھر، رشتے اور کردار — 15 کتابیں</h2>
   <p class="bk-sec-lead">گھر کی رہنمائی، حِلم، مالی سکون، سسرال، بات چیت کے آداب، شکر و مودت، معذرت، حسد، اصلاح اور رشتہ داروں کے حقوق۔</p></div>
-  <div class="bk-grid"><article class="bk-card rv" id="card-5">
+  <div class="bk-grid"><article class="bk-card rv" id="card-5" data-cluster="ghar" data-author="imran" data-price="1592" data-n="5" data-search="لڑائی کی جڑیں میاں بیوی کے جھگڑوں کی سو وجوہات، ان کی پوشیدہ جڑیں اور عملی حل گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 5">
   <a class="bk-card-cover" href="book-5.html" aria-label="لڑائی کی جڑیں کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b5.webp" alt="لڑائی کی جڑیں کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2074,7 +2140,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b5.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-5.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-6">
+</article><article class="bk-card rv" id="card-6" data-cluster="ghar" data-author="imran" data-price="792" data-n="6" data-search="حِلم غصے کے وقت اپنے کردار کو سنبھالنے کا ہنر گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 6">
   <a class="bk-card-cover" href="book-6.html" aria-label="حِلم کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b6.webp" alt="حِلم کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2091,7 +2157,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b6.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-6.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-7">
+</article><article class="bk-card rv" id="card-7" data-cluster="ghar" data-author="imran" data-price="792" data-n="7" data-search="گھر کا رہنما قوامیت، اسلامی کردار اور ذمہ دارانہ قیادت سے گھر اور معاشرے کی رہنمائی کا عملی طریقہ گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 7">
   <a class="bk-card-cover" href="book-7.html" aria-label="گھر کا رہنما کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b7.webp" alt="گھر کا رہنما کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2108,7 +2174,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b7.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-7.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-9">
+</article><article class="bk-card rv" id="card-9" data-cluster="ghar" data-author="imran" data-price="792" data-n="9" data-search="گھر کا مالی سکون پیسے کا ذکر محض پیسے کا ذکر نہیں گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 9">
   <a class="bk-card-cover" href="book-9.html" aria-label="گھر کا مالی سکون کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b9.webp" alt="گھر کا مالی سکون کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2125,7 +2191,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b9.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-9.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-10">
+</article><article class="bk-card rv" id="card-10" data-cluster="ghar" data-author="imran" data-price="792" data-n="10" data-search="باپ ہونا کافی نہیں یہ کتاب باپ کو مجرم ٹھہرانے کے لیے نہیں گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 10">
   <a class="bk-card-cover" href="book-10.html" aria-label="باپ ہونا کافی نہیں کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b10.webp" alt="باپ ہونا کافی نہیں کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2142,7 +2208,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b10.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-10.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-11">
+</article><article class="bk-card rv" id="card-11" data-cluster="ghar" data-author="ammara-joint" data-price="792" data-n="11" data-search="ایک گھر، دو نسلیں دو نسلیں، ایک چھت: نعمت بھی، آزمائش بھی گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم و سیدہ عمارہ زیدی ghar home family rishtay sasural book 11">
   <a class="bk-card-cover" href="book-11.html" aria-label="ایک گھر، دو نسلیں کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b11.webp" alt="ایک گھر، دو نسلیں کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2159,7 +2225,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b11.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-11.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-13">
+</article><article class="bk-card rv" id="card-13" data-cluster="ghar" data-author="ammara-joint" data-price="792" data-n="13" data-search="سسرال کے رشتے حدود، احترام اور ہم آہنگی گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم و سیدہ عمارہ زیدی ghar home family rishtay sasural book 13">
   <a class="bk-card-cover" href="book-13.html" aria-label="سسرال کے رشتے کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b13.webp" alt="سسرال کے رشتے کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2176,7 +2242,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b13.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-13.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-22">
+</article><article class="bk-card rv" id="card-22" data-cluster="ghar" data-author="ammara" data-price="792" data-n="22" data-search="خاتونِ خانہ کی تدبیر گھر کی منتظم، امانت کی امین گھر، رشتے اور کردار گھر کے رشتوں کے لیے سیدہ عمارہ زیدی ghar home family rishtay sasural book 22">
   <a class="bk-card-cover" href="book-22.html" aria-label="خاتونِ خانہ کی تدبیر کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b22.webp" alt="خاتونِ خانہ کی تدبیر کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2193,7 +2259,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b22.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-22.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-26">
+</article><article class="bk-card rv" id="card-26" data-cluster="ghar" data-author="imran" data-price="792" data-n="26" data-search="گھر میں بات چیت کے آداب سننا، بولنا اور سمجھنا گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 26">
   <a class="bk-card-cover" href="book-26.html" aria-label="گھر میں بات چیت کے آداب کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b26.webp" alt="گھر میں بات چیت کے آداب کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2210,7 +2276,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b26.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-26.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-27">
+</article><article class="bk-card rv" id="card-27" data-cluster="ghar" data-author="imran" data-price="792" data-n="27" data-search="شکرگزاری اور مودت چھوٹی باتوں سے بنتا گھر کا موسم گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 27">
   <a class="bk-card-cover" href="book-27.html" aria-label="شکرگزاری اور مودت کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b27.webp" alt="شکرگزاری اور مودت کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2227,7 +2293,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b27.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-27.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-28">
+</article><article class="bk-card rv" id="card-28" data-cluster="ghar" data-author="imran" data-price="792" data-n="28" data-search="معذرت اور درگزر دراڑیں بھرنے کا فن گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 28">
   <a class="bk-card-cover" href="book-28.html" aria-label="معذرت اور درگزر کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b28.webp" alt="معذرت اور درگزر کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2244,7 +2310,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b28.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-28.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-29">
+</article><article class="bk-card rv" id="card-29" data-cluster="ghar" data-author="imran" data-price="792" data-n="29" data-search="حسد اور موازنہ دوسروں کی نعمت، اپنی بے چینی گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 29">
   <a class="bk-card-cover" href="book-29.html" aria-label="حسد اور موازنہ کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b29.webp" alt="حسد اور موازنہ کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2261,7 +2327,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b29.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-29.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-31">
+</article><article class="bk-card rv" id="card-31" data-cluster="ghar" data-author="imran" data-price="792" data-n="31" data-search="اصلاحِ ذاتِ البین ٹوٹے رشتے جوڑنے کا فن گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 31">
   <a class="bk-card-cover" href="book-31.html" aria-label="اصلاحِ ذاتِ البین کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b31.webp" alt="اصلاحِ ذاتِ البین کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2278,7 +2344,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b31.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-31.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-42">
+</article><article class="bk-card rv" id="card-42" data-cluster="ghar" data-author="imran" data-price="792" data-n="42" data-search="رشتہ داروں کے حقوق خالہ، پھوپھی، ماموں اور ان کے بچوں کے ساتھ اسلامی آداب گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 42">
   <a class="bk-card-cover" href="book-42.html" aria-label="رشتہ داروں کے حقوق کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b42.webp" alt="رشتہ داروں کے حقوق کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2295,7 +2361,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b42.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-42.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-46">
+</article><article class="bk-card rv" id="card-46" data-cluster="ghar" data-author="imran" data-price="792" data-n="46" data-search="خاندانی میراث حق، انصاف اور خاندانی اتفاق گھر، رشتے اور کردار گھر کے رشتوں کے لیے عمران اسلم ghar home family rishtay sasural book 46">
   <a class="bk-card-cover" href="book-46.html" aria-label="خاندانی میراث کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b46.webp" alt="خاندانی میراث کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · گھر، رشتے اور کردار</p>
@@ -2317,7 +2383,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <section id="cat-walidain" style="padding-top:34px" class="sec-dark sec-sea"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">والدین مجموعہ</span><h2 style="font-size:30px">والدین مجموعہ — 9 کتابیں</h2>
   <p class="bk-sec-lead">بچے کا غصہ، پہلے پانچ سال، سکول کا دور، نوعمری، بیٹی و بیٹے کی تربیت، اکلوتا بچہ، خصوصی ضروریات اور دادا دادی۔</p></div>
-  <div class="bk-grid"><article class="bk-card rv" id="card-4">
+  <div class="bk-grid"><article class="bk-card rv" id="card-4" data-cluster="walidain" data-author="ammara-joint" data-price="952" data-n="4" data-search="بچے کا غصہ، والدین کا راستہ غصے، ضد اور چیخنے چلّانے کے لمحات کے لیے عملی اردو رہنمائی والدین مجموعہ نئے والدین کے لیے عمران اسلم و سیدہ عمارہ زیدی walidain parents bachay children parenting book 4">
   <a class="bk-card-cover" href="book-4.html" aria-label="بچے کا غصہ، والدین کا راستہ کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b4.webp" alt="بچے کا غصہ، والدین کا راستہ کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2334,7 +2400,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b4.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-4.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-16">
+</article><article class="bk-card rv" id="card-16" data-cluster="walidain" data-author="imran" data-price="792" data-n="16" data-search="پہلے پانچ سال عادت اور محبت کی بنیاد والدین مجموعہ نئے والدین کے لیے عمران اسلم walidain parents bachay children parenting book 16">
   <a class="bk-card-cover" href="book-16.html" aria-label="پہلے پانچ سال کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b16.webp" alt="پہلے پانچ سال کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2351,7 +2417,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b16.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-16.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-17">
+</article><article class="bk-card rv" id="card-17" data-cluster="walidain" data-author="imran" data-price="792" data-n="17" data-search="سکول کا دور 6 سے 12 سال: عادت، عبادت اور کردار کی پختگی والدین مجموعہ نئے والدین کے لیے عمران اسلم walidain parents bachay children parenting book 17">
   <a class="bk-card-cover" href="book-17.html" aria-label="سکول کا دور کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b17.webp" alt="سکول کا دور کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2368,7 +2434,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b17.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-17.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-18">
+</article><article class="bk-card rv" id="card-18" data-cluster="walidain" data-author="imran" data-price="792" data-n="18" data-search="نوعمری کا طوفان 13 سے 18 سال: شناخت، حدود اور والدین کا نیا کردار والدین مجموعہ نئے والدین کے لیے عمران اسلم walidain parents bachay children parenting book 18">
   <a class="bk-card-cover" href="book-18.html" aria-label="نوعمری کا طوفان کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b18.webp" alt="نوعمری کا طوفان کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2385,7 +2451,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b18.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-18.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-19">
+</article><article class="bk-card rv" id="card-19" data-cluster="walidain" data-author="ammara-joint" data-price="792" data-n="19" data-search="بیٹی کی تربیت رحمت، حیا اور خود اعتمادی والدین مجموعہ نئے والدین کے لیے عمران اسلم و سیدہ عمارہ زیدی walidain parents bachay children parenting book 19">
   <a class="bk-card-cover" href="book-19.html" aria-label="بیٹی کی تربیت کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b19.webp" alt="بیٹی کی تربیت کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2402,7 +2468,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b19.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-19.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-20">
+</article><article class="bk-card rv" id="card-20" data-cluster="walidain" data-author="imran" data-price="792" data-n="20" data-search="بیٹے کی تربیت ذمہ داری، غیرت اور شفقت والدین مجموعہ نئے والدین کے لیے عمران اسلم walidain parents bachay children parenting book 20">
   <a class="bk-card-cover" href="book-20.html" aria-label="بیٹے کی تربیت کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b20.webp" alt="بیٹے کی تربیت کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2419,7 +2485,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b20.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-20.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-21">
+</article><article class="bk-card rv" id="card-21" data-cluster="walidain" data-author="imran" data-price="792" data-n="21" data-search="اکلوتا بچہ لاڈ کے بجائے ذمہ داری، بانٹنا اور شکر والدین مجموعہ نئے والدین کے لیے عمران اسلم walidain parents bachay children parenting book 21">
   <a class="bk-card-cover" href="book-21.html" aria-label="اکلوتا بچہ کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b21.webp" alt="اکلوتا بچہ کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2436,7 +2502,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b21.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-21.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-44">
+</article><article class="bk-card rv" id="card-44" data-cluster="walidain" data-author="imran" data-price="792" data-n="44" data-search="خصوصی ضروریات کے بچے رحمت، صبر اور عملی تدبیر والدین مجموعہ نئے والدین کے لیے عمران اسلم walidain parents bachay children parenting book 44">
   <a class="bk-card-cover" href="book-44.html" aria-label="خصوصی ضروریات کے بچے کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b44.webp" alt="خصوصی ضروریات کے بچے کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2453,7 +2519,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b44.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-44.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-49">
+</article><article class="bk-card rv" id="card-49" data-cluster="walidain" data-author="imran" data-price="792" data-n="49" data-search="دادا دادی اور پوتے پوتیاں محبت، کہانیاں اور نسلوں کا ربط والدین مجموعہ نئے والدین کے لیے عمران اسلم walidain parents bachay children parenting book 49">
   <a class="bk-card-cover" href="book-49.html" aria-label="دادا دادی اور پوتے پوتیاں کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b49.webp" alt="دادا دادی اور پوتے پوتیاں کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · والدین مجموعہ</p>
@@ -2475,7 +2541,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <section id="cat-dil" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">دل، ذہن اور زمانہ</span><h2 style="font-size:30px">دل، ذہن اور زمانہ — 12 کتابیں</h2>
   <p class="bk-sec-lead">قیادت بطورِ امانت، ذہنی تھکاوٹ، باہر کے کام، بحران کے بعد کی شروعات، مردانہ بوجھ، اسکرین، سوشل میڈیا، نوجوان، ثقافت، خوراک، عبادت اور بحران میں خاندان۔</p></div>
-  <div class="bk-grid"><article class="bk-card rv" id="card-8">
+  <div class="bk-grid"><article class="bk-card rv" id="card-8" data-cluster="dil" data-author="imran" data-price="792" data-n="8" data-search="قیادت بطورِ امانت قیادت امانت ہے، عہدہ نہیں دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 8">
   <a class="bk-card-cover" href="book-8.html" aria-label="قیادت بطورِ امانت کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b8.webp" alt="قیادت بطورِ امانت کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2492,7 +2558,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b8.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-8.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-23">
+</article><article class="bk-card rv" id="card-23" data-cluster="dil" data-author="ammara" data-price="792" data-n="23" data-search="ذہنی تھکاوٹ اور گھریلو دباؤ سکون، توازن اور بحالی دل، ذہن اور زمانہ دل اور ذہن کی صحت سیدہ عمارہ زیدی dil mind zehen nafsiat book 23">
   <a class="bk-card-cover" href="book-23.html" aria-label="ذہنی تھکاوٹ اور گھریلو دباؤ کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b23.webp" alt="ذہنی تھکاوٹ اور گھریلو دباؤ کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2509,7 +2575,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b23.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-23.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-24">
+</article><article class="bk-card rv" id="card-24" data-cluster="dil" data-author="ammara" data-price="792" data-n="24" data-search="باہر کے کام اور خاندانی زندگی توازن، ترجیحات اور حدود دل، ذہن اور زمانہ دل اور ذہن کی صحت سیدہ عمارہ زیدی dil mind zehen nafsiat book 24">
   <a class="bk-card-cover" href="book-24.html" aria-label="باہر کے کام اور خاندانی زندگی کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b24.webp" alt="باہر کے کام اور خاندانی زندگی کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2526,7 +2592,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b24.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-24.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-25">
+</article><article class="bk-card rv" id="card-25" data-cluster="dil" data-author="ammara" data-price="792" data-n="25" data-search="بحران کے بعد کی شروعات بیوگی و علیحدگی کے بعد بحالی کا سفر دل، ذہن اور زمانہ دل اور ذہن کی صحت سیدہ عمارہ زیدی dil mind zehen nafsiat book 25">
   <a class="bk-card-cover" href="book-25.html" aria-label="بحران کے بعد کی شروعات کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b25.webp" alt="بحران کے بعد کی شروعات کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2543,7 +2609,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b25.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-25.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-30">
+</article><article class="bk-card rv" id="card-30" data-cluster="dil" data-author="imran" data-price="792" data-n="30" data-search="مردانہ جذباتی بوجھ خاموش کندھوں کا بوجھ دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 30">
   <a class="bk-card-cover" href="book-30.html" aria-label="مردانہ جذباتی بوجھ کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b30.webp" alt="مردانہ جذباتی بوجھ کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2560,7 +2626,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b30.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-30.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-32">
+</article><article class="bk-card rv" id="card-32" data-cluster="dil" data-author="imran" data-price="792" data-n="32" data-search="اسکرین کی گھنی چھاؤں بچوں اور گھر کی ڈیجیٹل حفاظت دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 32">
   <a class="bk-card-cover" href="book-32.html" aria-label="اسکرین کی گھنی چھاؤں کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b32.webp" alt="اسکرین کی گھنی چھاؤں کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2577,7 +2643,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b32.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-32.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-33">
+</article><article class="bk-card rv" id="card-33" data-cluster="dil" data-author="imran" data-price="792" data-n="33" data-search="سوشل میڈیا اور ازدواجی توقعات اسکرین کی چمک، گھر کا سکون دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 33">
   <a class="bk-card-cover" href="book-33.html" aria-label="سوشل میڈیا اور ازدواجی توقعات کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b33.webp" alt="سوشل میڈیا اور ازدواجی توقعات کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2594,7 +2660,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b33.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-33.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-34">
+</article><article class="bk-card rv" id="card-34" data-cluster="dil" data-author="imran" data-price="792" data-n="34" data-search="نوجوان 18 تا 30 کیریئر، شادی اور مقصد کی تلاش دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 34">
   <a class="bk-card-cover" href="book-34.html" aria-label="نوجوان 18 تا 30 کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b34.webp" alt="نوجوان 18 تا 30 کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2611,7 +2677,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b34.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-34.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-35">
+</article><article class="bk-card rv" id="card-35" data-cluster="dil" data-author="imran" data-price="792" data-n="35" data-search="غیر ملکی ثقافت اور اسلامی شناخت ڈائسپورا والدین کے لیے رہنمائی دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 35">
   <a class="bk-card-cover" href="book-35.html" aria-label="غیر ملکی ثقافت اور اسلامی شناخت کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b35.webp" alt="غیر ملکی ثقافت اور اسلامی شناخت کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2628,7 +2694,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b35.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-35.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-36">
+</article><article class="bk-card rv" id="card-36" data-cluster="dil" data-author="imran" data-price="792" data-n="36" data-search="گھریلو خوراک اور صحت سنتِ نبوی کے مطابق خوراک کی عادات دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 36">
   <a class="bk-card-cover" href="book-36.html" aria-label="گھریلو خوراک اور صحت کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b36.webp" alt="گھریلو خوراک اور صحت کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2645,7 +2711,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b36.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-36.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-38">
+</article><article class="bk-card rv" id="card-38" data-cluster="dil" data-author="imran" data-price="792" data-n="38" data-search="گھر کی عبادت گاہ نماز، قرآن اور ذکر کا گھریلو ماحول دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 38">
   <a class="bk-card-cover" href="book-38.html" aria-label="گھر کی عبادت گاہ کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b38.webp" alt="گھر کی عبادت گاہ کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2662,7 +2728,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b38.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-38.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-40">
+</article><article class="bk-card rv" id="card-40" data-cluster="dil" data-author="imran" data-price="792" data-n="40" data-search="بحران میں خاندان بیماری، بیروزگاری یا حادثے کے دنوں میں صبر و تدبیر دل، ذہن اور زمانہ دل اور ذہن کی صحت عمران اسلم dil mind zehen nafsiat book 40">
   <a class="bk-card-cover" href="book-40.html" aria-label="بحران میں خاندان کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b40.webp" alt="بحران میں خاندان کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · دل، ذہن اور زمانہ</p>
@@ -2684,7 +2750,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <section id="cat-community" style="padding-top:34px" class="sec-dark"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">کمیونٹی و فلاح</span><h2 style="font-size:30px">کمیونٹی و فلاح — 7 کتابیں</h2>
   <p class="bk-sec-lead">تہوار و تقریبات، خاندانی دستاویزات، بڑھاپے کی دہلیز، محلہ و مہمان نوازی، کفالتِ یتیم، زکوٰۃ و صدقات اور گھریلو ملازمین کے حقوق۔</p></div>
-  <div class="bk-grid"><article class="bk-card rv" id="card-37">
+  <div class="bk-grid"><article class="bk-card rv" id="card-37" data-cluster="community" data-author="imran" data-price="792" data-n="37" data-search="تہوار و تقریبات اسراف اور بدعات کے بغیر اسلامی خوشیاں کمیونٹی و فلاح محلے اور خدمت کے لیے عمران اسلم community muashra khidmat falah book 37">
   <a class="bk-card-cover" href="book-37.html" aria-label="تہوار و تقریبات کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b37.webp" alt="تہوار و تقریبات کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · کمیونٹی و فلاح</p>
@@ -2701,7 +2767,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b37.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-37.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-39">
+</article><article class="bk-card rv" id="card-39" data-cluster="community" data-author="imran" data-price="792" data-n="39" data-search="خاندانی دستاویزات وصیت، نکاح نامہ اور اہم کاغذات کی حفاظت و ترتیب کمیونٹی و فلاح محلے اور خدمت کے لیے عمران اسلم community muashra khidmat falah book 39">
   <a class="bk-card-cover" href="book-39.html" aria-label="خاندانی دستاویزات کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b39.webp" alt="خاندانی دستاویزات کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · کمیونٹی و فلاح</p>
@@ -2718,7 +2784,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b39.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-39.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-41">
+</article><article class="bk-card rv" id="card-41" data-cluster="community" data-author="imran" data-price="792" data-n="41" data-search="بڑھاپے کی دہلیز والدین کی خدمت کے عملی، طبی اور جذباتی پہلو کمیونٹی و فلاح محلے اور خدمت کے لیے عمران اسلم community muashra khidmat falah book 41">
   <a class="bk-card-cover" href="book-41.html" aria-label="بڑھاپے کی دہلیز کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b41.webp" alt="بڑھاپے کی دہلیز کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · کمیونٹی و فلاح</p>
@@ -2735,7 +2801,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b41.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-41.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-43">
+</article><article class="bk-card rv" id="card-43" data-cluster="community" data-author="halima" data-price="792" data-n="43" data-search="محلہ و مہمان نوازی حقوق الجوار کا بھولا ہوا باب اور مہمان نوازی کا متوازن ادب کمیونٹی و فلاح محلے اور خدمت کے لیے عمران اسلم و حلیمہ سعدیہ community muashra khidmat falah book 43">
   <a class="bk-card-cover" href="book-43.html" aria-label="محلہ و مہمان نوازی کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b43.webp" alt="محلہ و مہمان نوازی کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · کمیونٹی و فلاح</p>
@@ -2752,7 +2818,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b43.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-43.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-45">
+</article><article class="bk-card rv" id="card-45" data-cluster="community" data-author="halima" data-price="792" data-n="45" data-search="کفالتِ یتیم محبت، امانت اور ذمہ داری کمیونٹی و فلاح محلے اور خدمت کے لیے عمران اسلم و حلیمہ سعدیہ community muashra khidmat falah book 45">
   <a class="bk-card-cover" href="book-45.html" aria-label="کفالتِ یتیم کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b45.webp" alt="کفالتِ یتیم کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · کمیونٹی و فلاح</p>
@@ -2769,7 +2835,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b45.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-45.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-47">
+</article><article class="bk-card rv" id="card-47" data-cluster="community" data-author="imran" data-price="792" data-n="47" data-search="زکوٰۃ و صدقات مال کی پاکیزگی، تقسیم اور برکت کمیونٹی و فلاح محلے اور خدمت کے لیے عمران اسلم community muashra khidmat falah book 47">
   <a class="bk-card-cover" href="book-47.html" aria-label="زکوٰۃ و صدقات کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b47.webp" alt="زکوٰۃ و صدقات کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · کمیونٹی و فلاح</p>
@@ -2786,7 +2852,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b47.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-47.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-48">
+</article><article class="bk-card rv" id="card-48" data-cluster="community" data-author="halima" data-price="792" data-n="48" data-search="گھریلو ملازمین کے حقوق احسان، انصاف اور اسلامی آداب کمیونٹی و فلاح محلے اور خدمت کے لیے عمران اسلم و حلیمہ سعدیہ community muashra khidmat falah book 48">
   <a class="bk-card-cover" href="book-48.html" aria-label="گھریلو ملازمین کے حقوق کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b48.webp" alt="گھریلو ملازمین کے حقوق کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · کمیونٹی و فلاح</p>
@@ -2808,7 +2874,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <section id="cat-qiyadat" style="padding-top:34px" class="sec-light"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">قیادت سیریز</span><h2 style="font-size:30px">قیادت سیریز — 5 کتابیں</h2>
   <p class="bk-sec-lead">سیلز کا فن، کارپوریٹ کلچر، بزنس قیادت، ٹیم سازی اور گاہک کا اعتماد — عرفان اسلم و عمران اسلم کی مشترکہ سیریز۔</p></div>
-  <div class="bk-grid"><article class="bk-card rv" id="card-51">
+  <div class="bk-grid"><article class="bk-card rv" id="card-51" data-cluster="qiyadat" data-author="imran" data-price="1032" data-n="51" data-search="سیلز کا فن بیس برس کے میدانِ فروخت سے قیادت سیریز قیادت اور ٹیم کے لیے عمران اسلم qiyadat leadership team business sales book 51">
   <a class="bk-card-cover" href="book-51.html" aria-label="سیلز کا فن کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b51.webp" alt="سیلز کا فن کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · قیادت سیریز</p>
@@ -2825,7 +2891,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b51.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-51.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-52">
+</article><article class="bk-card rv" id="card-52" data-cluster="qiyadat" data-author="irfan" data-price="1032" data-n="52" data-search="کارپوریٹ کلچر اعتماد، وقار اور اصلاح کا نظام قیادت سیریز قیادت اور ٹیم کے لیے عمران اسلم و عرفان اسلم qiyadat leadership team business sales book 52">
   <a class="bk-card-cover" href="book-52.html" aria-label="کارپوریٹ کلچر کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b52.webp" alt="کارپوریٹ کلچر کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · قیادت سیریز</p>
@@ -2842,7 +2908,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b52.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-52.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-53">
+</article><article class="bk-card rv" id="card-53" data-cluster="qiyadat" data-author="irfan" data-price="1032" data-n="53" data-search="بزنس قیادت فیصلہ، تفویض اور امانت کا عملی راستہ قیادت سیریز قیادت اور ٹیم کے لیے عمران اسلم و عرفان اسلم qiyadat leadership team business sales book 53">
   <a class="bk-card-cover" href="book-53.html" aria-label="بزنس قیادت کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b53.webp" alt="بزنس قیادت کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · قیادت سیریز</p>
@@ -2859,7 +2925,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b53.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-53.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-54">
+</article><article class="bk-card rv" id="card-54" data-cluster="qiyadat" data-author="irfan" data-price="1032" data-n="54" data-search="ٹیم سازی بھرتی، تربیت اور برقرار رکھنے کا عملی نظام قیادت سیریز قیادت اور ٹیم کے لیے عمران اسلم و عرفان اسلم qiyadat leadership team business sales book 54">
   <a class="bk-card-cover" href="book-54.html" aria-label="ٹیم سازی کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b54.webp" alt="ٹیم سازی کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · قیادت سیریز</p>
@@ -2876,7 +2942,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
     </div>
     <p class="bk-card-links"><a class="lnk" href="../samples/b54.html">نمونہ پڑھیں</a> <span aria-hidden="true">·</span> <a href="book-54.html">کتاب کا صفحہ دیکھیں</a></p>
   </div>
-</article><article class="bk-card rv" id="card-55">
+</article><article class="bk-card rv" id="card-55" data-cluster="qiyadat" data-author="irfan" data-price="1032" data-n="55" data-search="کسٹمر اور اعتماد دیانت، وعدہ اور ساکھ کا عملی نظام قیادت سیریز قیادت اور ٹیم کے لیے عمران اسلم و عرفان اسلم qiyadat leadership team business sales book 55">
   <a class="bk-card-cover" href="book-55.html" aria-label="کسٹمر اور اعتماد کا صفحہ دیکھیں"><img loading="lazy" decoding="async" src="../covers/b55.webp" alt="کسٹمر اور اعتماد کا سرورق" width="480" height="681"></a>
   <div class="bk-card-body">
     <p class="bk-card-k">اردو · قیادت سیریز</p>
@@ -3401,6 +3467,81 @@ document.body.classList.add('ready');
 (function(){var b=document.getElementById('alogo');if(!b)return;var inner=document.getElementById('alogoTiltInner');if(!inner)return;if(RM)return;if(!matchMedia('(pointer:fine)').matches)return;
 b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var dx=(e.clientX-(r.left+r.width/2))/(r.width/2);var dy=(e.clientY-(r.top+r.height/2))/(r.height/2);dx=Math.max(-1,Math.min(1,dx));dy=Math.max(-1,Math.min(1,dy));inner.style.setProperty('--ry',(dx*5).toFixed(2)+'deg');inner.style.setProperty('--rx',(-dy*5).toFixed(2)+'deg')});
 b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0deg');inner.style.setProperty('--rx','0deg')});})();
+
+/* books search + filters (8 Dec 2026) */
+(function(){
+  var tools=document.getElementById('bkTools'); if(!tools) return;
+  var input=document.getElementById('bkSearch'), sortSel=document.getElementById('bkSort'),
+      results=document.getElementById('bkResults'), empty=document.getElementById('bkEmpty'),
+      clearBtn=document.getElementById('bkClear');
+  var cards=[].slice.call(document.querySelectorAll('.bk-card[data-cluster]'));
+  var state={q:'',cluster:'all',author:'all',sort:'default'};
+  function norm(s){return (s||'').toLowerCase()
+    .replace(/[ً-ٰٟ]/g,'')
+    .replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ہ').replace(/ؤ/g,'و').replace(/ئ/g,'ی').replace(/إ|أ/g,'ا')
+    .replace(/[«»"'‘’“”\-–—·.,:;!?()،۔]/g,' ').replace(/\s+/g,' ').trim();}
+  cards.forEach(function(c){c._s=norm(c.getAttribute('data-search')+' '+c.textContent);});
+  var grids=[].slice.call(document.querySelectorAll('.bk-grid'));
+  var origOrder=grids.map(function(g){return [].slice.call(g.children);});
+  function authorMatch(c){
+    var a=c.getAttribute('data-author');
+    if(state.author==='all') return true;
+    if(state.author==='ammara') return a==='ammara'||a==='ammara-joint';
+    return a===state.author;
+  }
+  function apply(){
+    var tokens=norm(state.q).split(' ').filter(Boolean);
+    var active=!!tokens.length||state.cluster!=='all'||state.author!=='all';
+    var visible=0;
+    cards.forEach(function(c){
+      var ok=(state.cluster==='all'||c.getAttribute('data-cluster')===state.cluster)&&authorMatch(c)
+        &&tokens.every(function(t){return c._s.indexOf(t)>-1;});
+      c.classList.toggle('bk-hide',!ok); if(ok)visible++;
+    });
+    document.querySelectorAll('.bk-discovery').forEach(function(s){s.classList.toggle('bk-sec-hide',active);});
+    grids.forEach(function(g){
+      var sec=g.closest('section'); if(!sec) return;
+      var any=[].some.call(g.querySelectorAll('.bk-card'),function(c){return !c.classList.contains('bk-hide');});
+      sec.classList.toggle('bk-sec-hide',active&&!any);
+    });
+    grids.forEach(function(g,gi){
+      var items=[].slice.call(g.children);
+      if(state.sort==='price-asc'||state.sort==='price-desc'){
+        items.sort(function(a,b){var d=(+a.getAttribute('data-price')||0)-(+b.getAttribute('data-price')||0);return state.sort==='price-asc'?d:-d;});
+      }else if(state.sort==='title'){
+        items.sort(function(a,b){return (a.querySelector('h3')||{}).textContent.localeCompare((b.querySelector('h3')||{}).textContent,'ur');});
+      }else{ items=origOrder[gi].slice(); }
+      items.forEach(function(el){g.appendChild(el);});
+    });
+    results.hidden=!active;
+    if(active){
+      var lang=document.documentElement.lang||'ur';
+      results.textContent = lang==='en' ? (visible+' of 55 books shown') : (lang==='ar' ? ('يظهر '+visible+' من 55 كتابًا') : (visible+' / 55 کتابیں دکھائی دے رہی ہیں'));
+    }
+    empty.hidden=!(active&&visible===0);
+    clearBtn.hidden=!active;
+  }
+  input.addEventListener('input',function(){state.q=input.value;apply();});
+  sortSel.addEventListener('change',function(){state.sort=sortSel.value;apply();});
+  tools.querySelectorAll('[data-cluster]').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      tools.querySelectorAll('[data-cluster]').forEach(function(x){x.classList.remove('on');});
+      ch.classList.add('on'); state.cluster=ch.getAttribute('data-cluster'); apply();
+    });
+  });
+  tools.querySelectorAll('[data-author]').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      tools.querySelectorAll('[data-author]').forEach(function(x){x.classList.remove('on');});
+      ch.classList.add('on'); state.author=ch.getAttribute('data-author'); apply();
+    });
+  });
+  clearBtn.addEventListener('click',function(){
+    state={q:'',cluster:'all',author:'all',sort:'default'}; input.value=''; sortSel.value='default';
+    tools.querySelectorAll('.bk-chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cluster')==='all'||x.getAttribute('data-author')==='all');});
+    apply();
+  });
+  apply();
+})();
 
 </script>
 

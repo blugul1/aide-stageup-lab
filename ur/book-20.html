@@ -26,8 +26,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#040B1C; --navy:#0A1A3B; --navy2:#0C2241; --sea:#3DAB94; --sea-hi:#4FBFA7; --sea2:#4FBFA7;
-  --ink:#EDF3FB; --muted:#A9BEDD; --bronze:#C9A227; --gold:#E9C767; --line:#1E3A5F;
+  --canvas:#0B1426; --navy:#0A1A3B; --navy2:#0C2241; --sea:#3DAB94; --sea-hi:#3DF5A6; --sea2:#4FBFA7; --aurora:#3DF5A6;
+  --ink:#EEF2F6; --muted:#A9BEDD; --bronze:#C9A227; --gold:#E9C767; --line:#1E3A5F;
   --glass:rgba(16,36,72,.55); --glass-brd:rgba(120,180,220,.22);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -43,7 +43,7 @@ img{max-width:100%;display:block}
 /* ambient aurora — brand colours, alive */
 .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
-.orb.sea{width:56vw;height:56vw;background:radial-gradient(circle,rgba(61,171,148,.34),transparent 65%);top:-18vw;inset-inline-end:-14vw;animation:drift1 26s ease-in-out infinite alternate}
+.orb.sea{width:56vw;height:56vw;background:radial-gradient(circle,rgba(61,245,166,.26),transparent 65%);top:-18vw;inset-inline-end:-14vw;animation:drift1 26s ease-in-out infinite alternate}
 .orb.deep{width:48vw;height:48vw;background:radial-gradient(circle,rgba(38,84,168,.5),transparent 65%);bottom:-20vw;inset-inline-start:-12vw;animation:drift2 32s ease-in-out infinite alternate}
 .orb.bronze{width:26vw;height:26vw;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 65%);top:38%;inset-inline-start:56%;animation:drift1 38s ease-in-out infinite alternate-reverse}
 @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,5vh) scale(1.14)}}
@@ -1373,6 +1373,42 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 .bk-bundle-headline{color:var(--bronze);font-size:13.5px;font-weight:700;margin-top:2px}
 @media(max-width:640px){.bk-shelf-card{flex-basis:128px}.bk-shelf-bundle{flex:1 1 100%}}
 
+/* books tools: sticky search + filters (8 Dec 2026) */
+.bk-tools{position:sticky;top:66px;z-index:40;margin-top:18px;background:rgba(11,20,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.bk-tools-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.bk-search{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
+.bk-search span,.bk-sort span{font-size:12.5px;color:var(--muted);font-weight:700}
+.bk-search input{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);font:inherit;font-size:16px;width:100%}
+.bk-search input:focus{border-color:var(--aurora,#3DF5A6);outline:none;box-shadow:0 0 0 3px rgba(61,245,166,.18)}
+.bk-sort{display:flex;flex-direction:column;gap:6px}
+.bk-sort select{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink);font:inherit;font-size:15px}
+.bk-sort select option{color:#0A1A3B}
+.bk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bk-chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;transition:all .2s}
+.bk-chip:hover{color:var(--ink);border-color:var(--sea)}
+.bk-chip.on{background:var(--aurora,#3DF5A6);border-color:var(--aurora,#3DF5A6);color:#0B1426;font-weight:800}
+.bk-chip.bk-clear{border-color:var(--bronze);color:var(--gold)}
+.bk-results{margin-top:12px;color:var(--aurora,#3DF5A6);font-weight:700;font-size:14.5px}
+.bk-empty{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.bk-empty p{color:var(--muted);margin-bottom:12px}
+.bk-card.bk-hide{display:none!important}
+section.bk-sec-hide{display:none!important}
+@media(max-width:720px){.bk-tools{top:60px;padding:12px}.bk-sort{flex:1 1 160px}}
+/* book page prev/next + same shelf */
+.bp-nav{padding-top:10px}
+.bp-pn-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bp-pn{flex:1 1 240px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;background:var(--glass)}
+.bp-pn span{font-size:12.5px;color:var(--aurora,#3DF5A6);font-weight:700}
+.bp-pn b{font-size:16px;line-height:1.9}
+.bp-pn.next{text-align:end;align-items:flex-end}
+.bp-pn-off{flex:1 1 240px}
+.bp-same-h{margin:26px 0 14px;font-size:19px}
+.bp-same-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.bp-same-card{text-decoration:none;color:var(--ink);text-align:center}
+.bp-same-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.bp-same-card span{display:block;margin-top:8px;font-size:13px;line-height:1.9;color:var(--muted)}
+@media(max-width:720px){.bp-same-row{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 </head>
 <body class="loc-ur">
@@ -1527,6 +1563,11 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
   <div class="closing-in"><h2>ابتدائی صفحات سے شروع کریں</h2><p>پہلے پڑھیں۔ اگر کتاب آپ کے گھر سے بات کرے تو واٹس ایپ پر آرڈر کریں — اور اگر بات کر کے سمجھنا چاہیں تو پہلی 15 منٹ کی ڈسکوری کال مفت ہے۔</p>
   <div class="cta-row"><a class="btn magnetic" href="../samples/b20.html">ابتدائی صفحات پڑھیں</a><a class="btn ghost magnetic" href="coaching.html">مفت ڈسکوری کال بک کریں</a></div></div>
 </div></div></section>
+<section class="bp-nav sec-dark"><div class="wrap">
+  <div class="bp-pn-row"><a class="bp-pn prev" href="book-19.html"><span>پچھلی کتاب</span><b lang="ur">بیٹی کی تربیت</b></a><a class="bp-pn next" href="book-21.html"><span>اگلی کتاب</span><b lang="ur">اکلوتا بچہ</b></a></div>
+  <h3 class="bp-same-h">اسی شیلف سے مزید</h3>
+  <div class="bp-same-row"><a class="bp-same-card" href="book-4.html"><img src="../book-bache-ka-ghussa.webp" alt="بچے کا غصہ، والدین کا راستہ" loading="lazy"><span lang="ur">بچے کا غصہ، والدین کا راستہ</span></a><a class="bp-same-card" href="book-16.html"><img src="../covers/b16.webp" alt="پہلے پانچ سال" loading="lazy"><span lang="ur">پہلے پانچ سال</span></a><a class="bp-same-card" href="book-17.html"><img src="../covers/b17.webp" alt="سکول کا دور" loading="lazy"><span lang="ur">سکول کا دور</span></a><a class="bp-same-card" href="book-18.html"><img src="../covers/b18.webp" alt="نوعمری کا طوفان" loading="lazy"><span lang="ur">نوعمری کا طوفان</span></a><a class="bp-same-card" href="book-19.html"><img src="../covers/b19.webp" alt="بیٹی کی تربیت" loading="lazy"><span lang="ur">بیٹی کی تربیت</span></a><a class="bp-same-card" href="book-21.html"><img src="../covers/b21.webp" alt="اکلوتا بچہ" loading="lazy"><span lang="ur">اکلوتا بچہ</span></a></div>
+</div></section>
 <div class="cart-bar" id="cartBar" hidden>
   <button class="cart-bar-btn" id="cartOpen" type="button">کارٹ دیکھیں — <span id="cartCount">0</span> آئٹم · <span id="cartTotal">0</span> روپے<span id="cartGiftNote"></span></button>
 </div>
@@ -1555,7 +1596,7 @@ body.loc-ur .bk-shelf-title{line-height:1.9}
 <script type="application/json" id="bookCatalog">{"opening": {"start": "2026-11-14", "end": "2026-12-31"}, "books": {"1": {"t": "شادی سے پہلے 7 ضروری باتیں", "p": 990, "o": 792}, "2": {"t": "پہلا سال", "p": 890, "o": 712}, "3": {"t": "7 Conversations Before Nikah", "p": 1290, "o": 1032}, "4": {"t": "بچے کا غصہ، والدین کا راستہ", "p": 1190, "o": 952}, "5": {"t": "لڑائی کی جڑیں", "p": 1990, "o": 1592}, "6": {"t": "حِلم", "p": 990, "o": 792}, "7": {"t": "گھر کا رہنما", "p": 990, "o": 792}, "8": {"t": "قیادت بطورِ امانت", "p": 990, "o": 792}, "9": {"t": "گھر کا مالی سکون", "p": 990, "o": 792}, "10": {"t": "باپ ہونا کافی نہیں", "p": 990, "o": 792}, "11": {"t": "ایک گھر، دو نسلیں", "p": 990, "o": 792}, "12": {"t": "رشتہ کی تلاش", "p": 990, "o": 792}, "13": {"t": "سسرال کے رشتے", "p": 990, "o": 792}, "14": {"t": "تاخیرِ شادی", "p": 990, "o": 792}, "15": {"t": "علیحدگی کے بعد کا سفر", "p": 990, "o": 792}, "16": {"t": "پہلے پانچ سال", "p": 990, "o": 792}, "17": {"t": "سکول کا دور", "p": 990, "o": 792}, "18": {"t": "نوعمری کا طوفان", "p": 990, "o": 792}, "19": {"t": "بیٹی کی تربیت", "p": 990, "o": 792}, "20": {"t": "بیٹے کی تربیت", "p": 990, "o": 792}, "21": {"t": "اکلوتا بچہ", "p": 990, "o": 792}, "22": {"t": "خاتونِ خانہ کی تدبیر", "p": 990, "o": 792}, "23": {"t": "ذہنی تھکاوٹ اور گھریلو دباؤ", "p": 990, "o": 792}, "24": {"t": "باہر کے کام اور خاندانی زندگی", "p": 990, "o": 792}, "25": {"t": "بحران کے بعد کی شروعات", "p": 990, "o": 792}, "26": {"t": "گھر میں بات چیت کے آداب", "p": 990, "o": 792}, "27": {"t": "شکرگزاری اور مودت", "p": 990, "o": 792}, "28": {"t": "معذرت اور درگزر", "p": 990, "o": 792}, "29": {"t": "حسد اور موازنہ", "p": 990, "o": 792}, "30": {"t": "مردانہ جذباتی بوجھ", "p": 990, "o": 792}, "31": {"t": "اصلاحِ ذاتِ البین", "p": 990, "o": 792}, "32": {"t": "اسکرین کی گھنی چھاؤں", "p": 990, "o": 792}, "33": {"t": "سوشل میڈیا اور ازدواجی توقعات", "p": 990, "o": 792}, "34": {"t": "نوجوان 18 تا 30", "p": 990, "o": 792}, "35": {"t": "غیر ملکی ثقافت اور اسلامی شناخت", "p": 990, "o": 792}, "36": {"t": "گھریلو خوراک اور صحت", "p": 990, "o": 792}, "37": {"t": "تہوار و تقریبات", "p": 990, "o": 792}, "38": {"t": "گھر کی عبادت گاہ", "p": 990, "o": 792}, "39": {"t": "خاندانی دستاویزات", "p": 990, "o": 792}, "40": {"t": "بحران میں خاندان", "p": 990, "o": 792}, "41": {"t": "بڑھاپے کی دہلیز", "p": 990, "o": 792}, "42": {"t": "رشتہ داروں کے حقوق", "p": 990, "o": 792}, "43": {"t": "محلہ و مہمان نوازی", "p": 990, "o": 792}, "44": {"t": "خصوصی ضروریات کے بچے", "p": 990, "o": 792}, "45": {"t": "کفالتِ یتیم", "p": 990, "o": 792}, "46": {"t": "خاندانی میراث", "p": 990, "o": 792}, "47": {"t": "زکوٰۃ و صدقات", "p": 990, "o": 792}, "48": {"t": "گھریلو ملازمین کے حقوق", "p": 990, "o": 792}, "49": {"t": "دادا دادی اور پوتے پوتیاں", "p": 990, "o": 792}, "50": {"t": "شادی کی آسان راہ", "p": 990, "o": 792}, "51": {"t": "سیلز کا فن", "p": 1290, "o": 1032}, "52": {"t": "کارپوریٹ کلچر", "p": 1290, "o": 1032}, "53": {"t": "بزنس قیادت", "p": 1290, "o": 1032}, "54": {"t": "ٹیم سازی", "p": 1290, "o": 1032}, "55": {"t": "کسٹمر اور اعتماد", "p": 1290, "o": 1032}}, "bundles": {"bnd-starter": {"t": "پہلی چار کتابیں (ابتدائی سیٹ)", "p": 2610, "o": 2088}, "bnd-shadi": {"t": "شادی مجموعہ", "p": 4270, "o": 3416}, "bnd-walidain": {"t": "والدین مجموعہ", "p": 5460, "o": 4368}, "bnd-ghar": {"t": "گھر، رشتے اور کردار", "p": 9510, "o": 7608}, "bnd-dil": {"t": "دل، ذہن اور زمانہ", "p": 7120, "o": 5696}, "bnd-community": {"t": "کمیونٹی و فلاح", "p": 4150, "o": 3320}, "bnd-qiyadat": {"t": "قیادت سیریز", "p": 3870, "o": 3096}, "bnd-full": {"t": "مکمل کیٹلاگ", "p": 34410, "o": 27528}}}</script>
 </main>
 
-<section style="padding-top:8px" class="sec-dark"><div class="wrap"><div class="closing rv" style="margin-top:44px">
+<section style="padding-top:8px" class="sec-light"><div class="wrap"><div class="closing rv" style="margin-top:44px">
     <div class="closing-in"><h2>گفتگو سے آغاز کریں۔</h2><p>وٹس ایپ پر پندرہ مفت منٹ۔ جو دل میں ہے کہیں — ہم مل کر ایماندارانہ اگلا قدم تلاش کریں گے، چاہے وہ قدم ہم نہ ہوں۔</p><div class="cta-row"><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">وٹس ایپ پر آغاز کریں ↗</a><span class="cta-note">blugul1@gmail.com · بھمبر، آزاد کشمیر</span></div></div>
   </div>
 </div></section>
@@ -2013,6 +2054,81 @@ document.body.classList.add('ready');
 (function(){var b=document.getElementById('alogo');if(!b)return;var inner=document.getElementById('alogoTiltInner');if(!inner)return;if(RM)return;if(!matchMedia('(pointer:fine)').matches)return;
 b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var dx=(e.clientX-(r.left+r.width/2))/(r.width/2);var dy=(e.clientY-(r.top+r.height/2))/(r.height/2);dx=Math.max(-1,Math.min(1,dx));dy=Math.max(-1,Math.min(1,dy));inner.style.setProperty('--ry',(dx*5).toFixed(2)+'deg');inner.style.setProperty('--rx',(-dy*5).toFixed(2)+'deg')});
 b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0deg');inner.style.setProperty('--rx','0deg')});})();
+
+/* books search + filters (8 Dec 2026) */
+(function(){
+  var tools=document.getElementById('bkTools'); if(!tools) return;
+  var input=document.getElementById('bkSearch'), sortSel=document.getElementById('bkSort'),
+      results=document.getElementById('bkResults'), empty=document.getElementById('bkEmpty'),
+      clearBtn=document.getElementById('bkClear');
+  var cards=[].slice.call(document.querySelectorAll('.bk-card[data-cluster]'));
+  var state={q:'',cluster:'all',author:'all',sort:'default'};
+  function norm(s){return (s||'').toLowerCase()
+    .replace(/[ً-ٰٟ]/g,'')
+    .replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ہ').replace(/ؤ/g,'و').replace(/ئ/g,'ی').replace(/إ|أ/g,'ا')
+    .replace(/[«»"'‘’“”\-–—·.,:;!?()،۔]/g,' ').replace(/\s+/g,' ').trim();}
+  cards.forEach(function(c){c._s=norm(c.getAttribute('data-search')+' '+c.textContent);});
+  var grids=[].slice.call(document.querySelectorAll('.bk-grid'));
+  var origOrder=grids.map(function(g){return [].slice.call(g.children);});
+  function authorMatch(c){
+    var a=c.getAttribute('data-author');
+    if(state.author==='all') return true;
+    if(state.author==='ammara') return a==='ammara'||a==='ammara-joint';
+    return a===state.author;
+  }
+  function apply(){
+    var tokens=norm(state.q).split(' ').filter(Boolean);
+    var active=!!tokens.length||state.cluster!=='all'||state.author!=='all';
+    var visible=0;
+    cards.forEach(function(c){
+      var ok=(state.cluster==='all'||c.getAttribute('data-cluster')===state.cluster)&&authorMatch(c)
+        &&tokens.every(function(t){return c._s.indexOf(t)>-1;});
+      c.classList.toggle('bk-hide',!ok); if(ok)visible++;
+    });
+    document.querySelectorAll('.bk-discovery').forEach(function(s){s.classList.toggle('bk-sec-hide',active);});
+    grids.forEach(function(g){
+      var sec=g.closest('section'); if(!sec) return;
+      var any=[].some.call(g.querySelectorAll('.bk-card'),function(c){return !c.classList.contains('bk-hide');});
+      sec.classList.toggle('bk-sec-hide',active&&!any);
+    });
+    grids.forEach(function(g,gi){
+      var items=[].slice.call(g.children);
+      if(state.sort==='price-asc'||state.sort==='price-desc'){
+        items.sort(function(a,b){var d=(+a.getAttribute('data-price')||0)-(+b.getAttribute('data-price')||0);return state.sort==='price-asc'?d:-d;});
+      }else if(state.sort==='title'){
+        items.sort(function(a,b){return (a.querySelector('h3')||{}).textContent.localeCompare((b.querySelector('h3')||{}).textContent,'ur');});
+      }else{ items=origOrder[gi].slice(); }
+      items.forEach(function(el){g.appendChild(el);});
+    });
+    results.hidden=!active;
+    if(active){
+      var lang=document.documentElement.lang||'ur';
+      results.textContent = lang==='en' ? (visible+' of 55 books shown') : (lang==='ar' ? ('يظهر '+visible+' من 55 كتابًا') : (visible+' / 55 کتابیں دکھائی دے رہی ہیں'));
+    }
+    empty.hidden=!(active&&visible===0);
+    clearBtn.hidden=!active;
+  }
+  input.addEventListener('input',function(){state.q=input.value;apply();});
+  sortSel.addEventListener('change',function(){state.sort=sortSel.value;apply();});
+  tools.querySelectorAll('[data-cluster]').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      tools.querySelectorAll('[data-cluster]').forEach(function(x){x.classList.remove('on');});
+      ch.classList.add('on'); state.cluster=ch.getAttribute('data-cluster'); apply();
+    });
+  });
+  tools.querySelectorAll('[data-author]').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      tools.querySelectorAll('[data-author]').forEach(function(x){x.classList.remove('on');});
+      ch.classList.add('on'); state.author=ch.getAttribute('data-author'); apply();
+    });
+  });
+  clearBtn.addEventListener('click',function(){
+    state={q:'',cluster:'all',author:'all',sort:'default'}; input.value=''; sortSel.value='default';
+    tools.querySelectorAll('.bk-chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cluster')==='all'||x.getAttribute('data-author')==='all');});
+    apply();
+  });
+  apply();
+})();
 
 </script>
 
