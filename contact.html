@@ -1413,6 +1413,21 @@ section.bk-sec-hide{display:none!important}
 
 .faq-roman{color:var(--muted);font-size:13.5px;margin-bottom:6px;text-align:left}
 
+.eq{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:0 0 22px}
+.eq-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:10px}
+.eq-fill{display:block;height:100%;background:var(--sea-hi);border-radius:99px;transition:width .35s ease}
+.eq-step{color:var(--muted);font-size:13px;margin:0 0 14px}
+.eq h3{margin:0 0 14px;font-size:20px}
+.eq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eq-opt{padding:13px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.eq-opt:hover{border-color:var(--sea-hi)}
+.eq-back{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:8px 4px}
+.eq input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:17px}
+.eq-note{color:var(--muted);font-size:13px;margin:10px 0 4px}
+.eq-err{color:#f2a0a0;font-size:13.5px;margin:8px 0 0}
+.eq-send{margin-inline-start:8px}
+@media(max-width:560px){.eq-opts{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body class="">
@@ -1476,7 +1491,27 @@ section.bk-sec-hide{display:none!important}
 <section style="padding-top:26px" class="sec-light"><div class="wrap"><div class="atomic rv"><p>Start with a free 15-minute discovery call on WhatsApp. We clarify what you are actually trying to change, recommend the honest path — coaching, a programme, or a referral elsewhere — and confirm fees and dates in writing before anything is charged. No pressure, no obligation, and no sales script.</p></div></div></section>
 
 <section style="padding-top:22px" class="sec-dark"><div class="wrap">
-  <div class="big-cta rv"><h2>Book the free discovery call</h2><p>The button opens WhatsApp with the first line already written. Prefer email? Write to <b style="color:var(--ink)">blugul1@gmail.com</b>. Based in Bhimber, Azad Kashmir — working online, everywhere. For calls: +92 317 9222029.</p><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">Start on WhatsApp ↗</a></div>
+  <div class="eq rv" id="enquiry">
+<div class="eq-bar"><span class="eq-fill" id="eqFill" style="width:33%"></span></div>
+<p class="eq-step" id="eqStep">Step 1 of 3</p>
+<div class="eq-pane" data-pane="1"><h3>What do you need?</h3><div class="eq-opts">
+<button type="button" class="eq-opt" data-k="need" data-v="Coaching">Coaching</button>
+<button type="button" class="eq-opt" data-k="need" data-v="Counselling">Counselling</button>
+<button type="button" class="eq-opt" data-k="need" data-v="Training">Training</button>
+<button type="button" class="eq-opt" data-k="need" data-v="Book">Book</button>
+</div></div>
+<div class="eq-pane" data-pane="2" hidden><h3>For whom?</h3><div class="eq-opts">
+<button type="button" class="eq-opt" data-k="for" data-v="Myself">Myself</button>
+<button type="button" class="eq-opt" data-k="for" data-v="My family">My family</button>
+<button type="button" class="eq-opt" data-k="for" data-v="My organisation">My organisation</button>
+</div><p><button type="button" class="eq-back" data-back="1">Back</button></p></div>
+<div class="eq-pane" data-pane="3" hidden><h3>Your WhatsApp number?</h3>
+<input id="eqPhone" type="tel" dir="ltr" inputmode="tel" placeholder="03XX XXXXXXX" autocomplete="tel">
+<p class="eq-note">Your number is used only for this reply and is not stored anywhere.</p>
+<p class="eq-err" id="eqErr" hidden>Please enter a valid number.</p>
+<p><button type="button" class="eq-back" data-back="2">Back</button> <a class="btn eq-send" id="eqSend" href="#" target="_blank" rel="noopener">Send on WhatsApp ↗</a></p></div>
+</div>
+<div class="big-cta rv"><h2>Book the free discovery call</h2><p>The button opens WhatsApp with the first line already written. Prefer email? Write to <b style="color:var(--ink)">blugul1@gmail.com</b>. Based in Bhimber, Azad Kashmir — working online, everywhere. For calls: +92 317 9222029.</p><a class="btn magnetic" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">Start on WhatsApp ↗</a></div>
 </div></section>
 
 <section class="sec-light"><div class="wrap">
@@ -2060,6 +2095,38 @@ b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0de
     apply();
   });
   apply();
+})();
+
+(function(){
+ var w=document.getElementById('enquiry'); if(!w) return;
+ var ans={}, fill=document.getElementById('eqFill'), step=document.getElementById('eqStep'),
+   phone=document.getElementById('eqPhone'), send=document.getElementById('eqSend'),
+   err=document.getElementById('eqErr');
+ var rtl=document.documentElement.dir==='rtl';
+ var ar=document.documentElement.lang==='ar';
+ function show(n){
+   w.querySelectorAll('.eq-pane').forEach(function(p){p.hidden=p.getAttribute('data-pane')!=String(n)});
+   fill.style.width=(n*33.34)+'%';
+   step.textContent= ar?('الخطوة '+n+' من 3'):(rtl?('قدم '+n+' از 3'):('Step '+n+' of 3'));
+ }
+ function msg(){
+   var need=ans.need||'', f=ans.for||'', ph=phone.value.trim();
+   if(ar) return 'السلام عليكم! أريد من AIDE: '+need+'، لمن: '+f+'. رقم الواتساب الخاص بي: '+ph+'.';
+   if(rtl) return 'السلام علیکم! مجھے AIDE سے '+need+' چاہیے، '+f+' کے لیے۔ میرا واٹس ایپ نمبر: '+ph+'۔';
+   return 'Assalam-o-Alaikum! I need '+need+' from AIDE, for '+f+'. My WhatsApp number: '+ph+'.';
+ }
+ w.querySelectorAll('.eq-opt').forEach(function(b){
+   b.addEventListener('click',function(){ ans[b.getAttribute('data-k')]=b.getAttribute('data-v'); show(b.getAttribute('data-k')==='need'?2:3); });
+ });
+ w.querySelectorAll('.eq-back').forEach(function(b){
+   b.addEventListener('click',function(){ show(parseInt(b.getAttribute('data-back'),10)); });
+ });
+ send.addEventListener('click',function(e){
+   var d=phone.value.replace(/[^0-9+]/g,'');
+   if(d.replace(/[^0-9]/g,'').length<10){ e.preventDefault(); err.hidden=false; phone.focus(); return; }
+   err.hidden=true;
+   send.href='https://wa.me/923309222029?text='+encodeURIComponent(msg());
+ });
 })();
 
 </script>
