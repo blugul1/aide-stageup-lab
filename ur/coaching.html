@@ -1530,6 +1530,10 @@ section.bk-sec-hide{display:none!important}
   .ab-overlay, .ab-card, .ab-day, .ab-chip, .ab-service { transition: none !important; }
 }
 
+.ab-consent{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.7;margin:14px 0 4px;cursor:pointer}
+.ab-consent input{margin-top:4px;width:17px;height:17px;flex:none}
+.ab-consent a{color:inherit;text-decoration:underline}
+
 </style>
 </head>
 <body class="loc-ur">
@@ -1645,6 +1649,7 @@ section.bk-sec-hide{display:none!important}
   <div>© 2026 AIDE · کوچنگ طبی یا نفسیاتی علاج کا متبادل نہیں۔</div>
 </div>
 <div class="wrap"><div class="foot-legal"><a href="refund.html">واپسی و تبدیلی</a> · <a href="delivery.html">ترسیل و رسائی</a> · <a href="terms.html">خرید کی شرائط</a> · <a href="faq.html">عام سوالات</a> · <a href="privacy.html">رازداری</a></div></div>
+<div class="wrap"><div class="foot-legal">AIDE — عمران اسلم کوچنگ اینڈ کونسلنگ · بھمبر، آزاد کشمیر (پاکستان) · <bdi>+92 317 9222029</bdi> · blugul1@gmail.com</div></div>
 </footer>
 <div class="bookbar"><span>مفت 15 منٹ کال سے آغاز کریں</span><a class="btn" href="https://wa.me/923309222029?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20book%20the%20free%2015-minute%20discovery%20call%20with%20AIDE." target="_blank" rel="noopener">وٹس ایپ پر بک کریں</a></div>
 
@@ -2262,7 +2267,7 @@ b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0de
       weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
       coaches: { imran: 'Imran Aslam', irfan: 'Irfan Aslam', huma: 'Zill-e-Huma Aslam', halima: 'Halima Sadia', ammara: 'Syeda Ammara Zaidi' },
       langNames: { ur: 'Urdu', en: 'English', ar: 'Arabic' },
-      retry: 'Try again', waFallback: 'Book on WhatsApp instead'
+      retry: 'Try again', waFallback: 'Book on WhatsApp instead', consent: 'I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and consent to my details being used for this booking.', consentErr: 'Please tick the consent box.'
     },
     ur: {
       title: 'سیشن بک کریں', subtitle: 'سروس، دن اور وقت چنیں۔',
@@ -2289,7 +2294,7 @@ b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0de
       weekdays: ['پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ', 'اتوار'],
       coaches: { imran: 'عمران اسلم', irfan: 'عرفان اسلم', huma: 'ظلِ ہما اسلم', halima: 'حلیمہ سعدیہ', ammara: 'سیدہ عمارہ زیدی' },
       langNames: { ur: 'اردو', en: 'انگریزی', ar: 'عربی' },
-      retry: 'دوبارہ کوشش کریں', waFallback: 'وٹس اپ پر بک کریں'
+      retry: 'دوبارہ کوشش کریں', waFallback: 'وٹس اپ پر بک کریں', consent: 'میں <a href="privacy.html" target="_blank" rel="noopener">رازداری پالیسی</a> سے متفق ہوں اور اس بکنگ کے لیے اپنی تفصیل کے استعمال کی اجازت دیتا ہوں۔', consentErr: 'براہ کرم رضامندی والے خانے پر نشان لگائیں۔'
     },
     ar: {
       title: 'احجز جلسة', subtitle: 'اختر الخدمة واليوم والوقت.',
@@ -2316,7 +2321,7 @@ b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0de
       weekdays: ['اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت', 'أحد'],
       coaches: { imran: 'عمران أسلم', irfan: 'عرفان أسلم', huma: 'ظلِّ هما أسلم', halima: 'حليمة سعدية', ammara: 'سيدة عمارة زيدي' },
       langNames: { ur: 'الأردية', en: 'الإنجليزية', ar: 'العربية' },
-      retry: 'حاول مجدداً', waFallback: 'احجز عبر واتساب'
+      retry: 'حاول مجدداً', waFallback: 'احجز عبر واتساب', consent: 'أوافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> وأسمح باستخدام بياناتي لهذا الحجز.', consentErr: 'يرجى وضع علامة في مربع الموافقة.'
     }
   }[LOCALE];
 
@@ -2632,6 +2637,12 @@ b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0de
     var topicI = el('textarea', 'ab-input'); topicI.rows = 2; topicI.maxLength = 500;
     form.appendChild(field(t('topic'), topicI));
 
+    var consentRow = el('label', 'ab-consent');
+    var consentI = el('input'); consentI.type = 'checkbox'; consentI.required = true;
+    var consentTxt = el('span'); consentTxt.innerHTML = t('consent');
+    consentRow.appendChild(consentI); consentRow.appendChild(consentTxt);
+    form.appendChild(consentRow);
+
     var errBox = el('p', 'ab-formerr');
     errBox.hidden = true;
     form.appendChild(errBox);
@@ -2651,6 +2662,7 @@ b.addEventListener('pointerleave',function(){inner.style.setProperty('--ry','0de
       var wa = waI.value.replace(/[\s\-]/g, '');
       if (!name) { errBox.textContent = t('name'); errBox.hidden = false; nameI.focus(); return; }
       if (!/^\+?\d{10,15}$/.test(wa)) { errBox.textContent = t('wa'); errBox.hidden = false; waI.focus(); return; }
+      if (!consentI.checked) { errBox.textContent = t('consentErr'); errBox.hidden = false; consentI.focus(); return; }
       errBox.hidden = true;
       submit.disabled = true;
       var lang = (form.querySelector('input[name="ab-lang"]:checked') || {}).value || LOCALE;
